@@ -1,0 +1,82 @@
+name: CI
+
+# Every pull request to main and every push to main. Manual runs are also allowed.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Read-only token; this workflow uses no secrets.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
+  # gitleaks official release, pinned by version and SHA-256 of the Windows x64 archive
+  # (from gitleaks_8.30.1_checksums.txt on the GitHub release).
+  GITLEAKS_VERSION: "8.30.1"
+  GITLEAKS_SHA256: "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e"
+
+jobs:
+  build:
+    name: Build and checks
+    # .NET Framework 4.8 reference assemblies are preinstalled on Windows runners.
+    runs-on: windows-2025
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # full history for the secret scan
+          persist-credentials: false
+
+      - name: Set up .NET SDK (from global.json)
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Restore (locked mode)
+        run: dotnet restore EdgeStripControl.sln --locked-mode
+
+      - name: Build (warnings as errors, banned APIs, security analyzers)
+        run: dotnet build EdgeStripControl.sln --configuration Release --no-restore
+
+      - name: Check for vulnerable packages
+        shell: pwsh
+        run: |
+          $json = dotnet list EdgeStripControl.sln package --vulnerable --include-transitive --format json | Out-String
+          if ($LASTEXITCODE -ne 0) { throw "dotnet list package failed." }
+          $report = $json | ConvertFrom-Json
+          $found = @()
+          foreach ($project in @($report.projects)) {
+            foreach ($framework in @($project.frameworks)) {
+              $found += @($framework.topLevelPackages) + @($framework.transitivePackages) | Where-Object { $_ }
+            }
+          }
+          if ($found.Count -gt 0) {
+            $found | ForEach-Object { Write-Host "Vulnerable package: $($_.id) $($_.resolvedVersion)" }
+            throw "Vulnerable packages found."
+          }
+          Write-Host "No vulnerable packages."
+
+      - name: Secret scan (gitleaks)
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP "gitleaks.zip"
+          $dir = Join-Path $env:RUNNER_TEMP "gitleaks"
+          $url = "https://github.com/gitleaks/gitleaks/releases/download/v$env:GITLEAKS_VERSION/gitleaks_$($env:GITLEAKS_VERSION)_windows_x64.zip"
+          Invoke-WebRequest -Uri $url -OutFile $zip
+          $hash = (Get-FileHash -Path $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($hash -ne $env:GITLEAKS_SHA256) { throw "gitleaks archive SHA-256 mismatch: $hash" }
+          Expand-Archive -Path $zip -DestinationPath $dir -Force
+          & (Join-Path $dir "gitleaks.exe") git --redact --no-banner --exit-code 1 .
+          if ($LASTEXITCODE -ne 0) { throw "gitleaks reported possible secrets." }

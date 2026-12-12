@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TrayStatusNotConnected" xml:space="preserve">
+    <value>EdgeStripControl · 연결 안 됨</value>
+  </data>
+  <data name="TrayQuit" xml:space="preserve">
+    <value>종료</value>
+  </data>
+  <data name="SettingsRecoveredText" xml:space="preserve">
+    <value>설정 파일을 읽을 수 없습니다. settings.bad.json으로 저장하고 기본 설정을 사용합니다.</value>
+  </data>
+  <data name="SettingsNewerVersionText" xml:space="preserve">
+    <value>설정 파일이 최신 버전에서 만들어졌습니다. 기본 설정을 사용하며 파일은 변경하지 않습니다.</value>
+  </data>
+  <data name="SettingsUnavailableText" xml:space="preserve">
+    <value>설정 폴더에 액세스할 수 없습니다. 기본 설정을 사용하며 변경 사항은 저장되지 않습니다.</value>
+  </data>
+  <data name="AppConfigCreatedText" xml:space="preserve">
+    <value>EdgeStripControl.exe.config를 복원했습니다. 텍스트가 흐리게 보이면 EdgeStripControl을 다시 시작하세요.</value>
+  </data>
+  <data name="AppConfigMissingText" xml:space="preserve">
+    <value>EdgeStripControl.exe.config를 EdgeStripControl.exe와 같은 폴더에 두세요. 없으면 텍스트가 흐리게 보일 수 있습니다.</value>
+  </data>
+  <data name="UnexpectedErrorText" xml:space="preserve">
+    <value>예기치 않은 오류가 발생했습니다. 다시 발생하면 EdgeStripControl을 다시 시작하세요.</value>
+  </data>
+  <data name="TrayStatusConnected" xml:space="preserve">
+    <value>EdgeStripControl · 연결됨</value>
+  </data>
+  <data name="TrayStatusConnecting" xml:space="preserve">
+    <value>EdgeStripControl · 연결 중…</value>
+  </data>
+  <data name="TrayStatusError" xml:space="preserve">
+    <value>EdgeStripControl · 장치 오류</value>
+  </data>
+  <data name="TrayOpen" xml:space="preserve">
+    <value>EdgeStripControl 열기</value>
+  </data>
+  <data name="DeviceName" xml:space="preserve">
+    <value>XENEON EDGE</value>
+  </data>
+  <data name="Power" xml:space="preserve">
+    <value>전원</value>
+  </data>
+  <data name="TabDisplay" xml:space="preserve">
+    <value>디스플레이</value>
+  </data>
+  <data name="TabSettings" xml:space="preserve">
+    <value>설정</value>
+  </data>
+  <data name="StatusUpToDate" xml:space="preserve">
+    <value>설정이 최신 상태입니다</value>
+  </data>
+  <data name="StatusApplying" xml:space="preserve">
+    <value>적용 중…</value>
+  </data>
+  <data name="StatusApplied" xml:space="preserve">
+    <value>적용됨</value>
+  </data>
+  <data name="StatusPending" xml:space="preserve">
+    <value>적용되지 않은 변경 사항</value>
+  </data>
+  <data name="StatusApplyFailed" xml:space="preserve">
+    <value>변경 사항을 적용하지 못했습니다. 화면은 이전 설정을 유지합니다.</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>적용</value>
+  </data>
+  <data name="Brightness" xml:space="preserve">
+    <value>밝기</value>
+  </data>
+  <data name="Contrast" xml:space="preserve">
+    <value>대비</value>
+  </data>
+  <data name="Backlight" xml:space="preserve">
+    <value>백라이트</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>색상</value>
+  </data>
+  <data name="Red" xml:space="preserve">
+    <value>빨강</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>초록</value>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>파랑</value>
+  </data>
+  <data name="PanelNotFoundTitle" xml:space="preserve">
+    <value>XENEON EDGE를 찾을 수 없습니다</value>
+  </data>
+  <data name="PanelNotFoundText" xml:space="preserve">
+    <value>XENEON EDGE를 USB로 연결하세요. 자동으로 감지됩니다.</value>
+  </data>
+  <data name="PanelConnectingTitle" xml:space="preserve">
+    <value>연결 중…</value>
+  </data>
+  <data name="PanelErrorTitle" xml:space="preserve">
+    <value>XENEON EDGE와 통신할 수 없습니다</value>
+  </data>
+  <data name="PanelErrorButton" xml:space="preserve">
+    <value>다시 시도</value>
+  </data>
+  <data name="MultiTitle" xml:space="preserve">
+    <value>여러 대의 EDGE 감지됨</value>
+  </data>
+  <data name="MultiText" xml:space="preserve">
+    <value>XENEON EDGE가 여러 대 연결되어 있습니다. 이 버전은 첫 번째 장치(#1)만 제어합니다.</value>
+  </data>
+  <data name="IcueBlockingText" xml:space="preserve">
+    <value>XENEON EDGE에 액세스할 수 없습니다. iCUE가 실행 중이어서 장치를 사용하고 있을 수 있습니다. iCUE를 종료한 후 다시 시도하세요.</value>
+  </data>
+  <data name="StatusApplyFailedIcue" xml:space="preserve">
+    <value>변경 사항을 적용하지 못했습니다. iCUE가 실행 중이어서 XENEON EDGE를 사용하고 있을 수 있습니다. iCUE를 종료한 후 다시 시도하세요.</value>
+  </data>
+  <data name="NoticeIcueTitle" xml:space="preserve">
+    <value>iCUE가 실행 중입니다</value>
+  </data>
+  <data name="Preset" xml:space="preserve">
+    <value>프리셋</value>
+  </data>
+  <data name="PresetCustom" xml:space="preserve">
+    <value>사용자 지정</value>
+  </data>
+  <data name="PresetInitial" xml:space="preserve">
+    <value>연결 시 값</value>
+  </data>
+  <data name="PresetNameDefault" xml:space="preserve">
+    <value>출고 시 설정</value>
+  </data>
+  <data name="PresetNameVivid" xml:space="preserve">
+    <value>선명한 색상</value>
+  </data>
+  <data name="PresetNameCinema" xml:space="preserve">
+    <value>영화</value>
+  </data>
+  <data name="PresetNameOffice" xml:space="preserve">
+    <value>문서 작업</value>
+  </data>
+  <data name="PresetNameLowBlue" xml:space="preserve">
+    <value>블루라이트 감소</value>
+  </data>
+  <data name="PresetNameEvening" xml:space="preserve">
+    <value>야간</value>
+  </data>
+  <data name="PresetNameCool" xml:space="preserve">
+    <value>쿨톤 선명</value>
+  </data>
+  <data name="PresetNameLowLight" xml:space="preserve">
+    <value>저조도 패널</value>
+  </data>
+  <data name="PresetSaveTooltip" xml:space="preserve">
+    <value>프리셋으로 저장</value>
+  </data>
+  <data name="PresetMoreTooltip" xml:space="preserve">
+    <value>더 보기</value>
+  </data>
+  <data name="PresetRename" xml:space="preserve">
+    <value>이름 바꾸기…</value>
+  </data>
+  <data name="PresetDelete" xml:space="preserve">
+    <value>삭제</value>
+  </data>
+  <data name="PresetBuiltInLocked" xml:space="preserve">
+    <value>기본 제공 프리셋은 변경할 수 없습니다</value>
+  </data>
+  <data name="PresetLimit" xml:space="preserve">
+    <value>프리셋은 최대 {0}개까지 저장할 수 있습니다. 새로 저장하려면 하나를 삭제하세요.</value>
+  </data>
+  <data name="SetAutoApply" xml:space="preserve">
+    <value>자동 적용</value>
+  </data>
+  <data name="SetDelay" xml:space="preserve">
+    <value>지연</value>
+  </data>
+  <data name="SetDelayValue" xml:space="preserve">
+    <value>{0}초</value>
+  </data>
+  <data name="SetSwipe" xml:space="preserve">
+    <value>스와이프로 화면 끄기</value>
+  </data>
+  <data name="SetFingers" xml:space="preserve">
+    <value>손가락</value>
+  </data>
+  <data name="SetGestureWarning" xml:space="preserve">
+    <value>Windows에서도 세 손가락 및 네 손가락 스와이프를 사용할 수 있습니다. 다섯 손가락을 선택하거나 Windows 설정 &gt; Bluetooth 및 장치 &gt; 터치에서 "세 손가락 및 네 손가락 터치 제스처"를 끄세요.</value>
+  </data>
+  <data name="SetTouchMapping" xml:space="preserve">
+    <value>터치 매핑</value>
+  </data>
+  <data name="Adjust" xml:space="preserve">
+    <value>조정…</value>
+  </data>
+  <data name="SetTheme" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="SetThemeLight" xml:space="preserve">
+    <value>밝게</value>
+  </data>
+  <data name="SetThemeDark" xml:space="preserve">
+    <value>어둡게</value>
+  </data>
+  <data name="SetThemeSystem" xml:space="preserve">
+    <value>시스템</value>
+  </data>
+  <data name="SetLanguage" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="SetStartup" xml:space="preserve">
+    <value>Windows 시작 시 실행</value>
+  </data>
+  <data name="SetStartupDisabledHint" xml:space="preserve">
+    <value>Windows 시작 앱에서 꺼져 있습니다. 스위치를 켜면 다시 사용하도록 설정됩니다.</value>
+  </data>
+  <data name="PendingTitle" xml:space="preserve">
+    <value>적용되지 않은 변경</value>
+  </data>
+  <data name="PendingText" xml:space="preserve">
+    <value>일부 변경 사항이 아직 화면에 적용되지 않았습니다.</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>적용 안 함</value>
+  </data>
+  <data name="SaveTitle" xml:space="preserve">
+    <value>프리셋 저장</value>
+  </data>
+  <data name="SaveName" xml:space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="SaveNameRequired" xml:space="preserve">
+    <value>이름을 입력하세요.</value>
+  </data>
+  <data name="SaveHint" xml:space="preserve">
+    <value>현재 디스플레이 설정을 저장합니다.</value>
+  </data>
+  <data name="SaveReplace" xml:space="preserve">
+    <value>"{0}" 프리셋이 이미 있습니다. 바꾸시겠습니까?</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>바꾸기</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>프리셋 이름 바꾸기</value>
+  </data>
+  <data name="DeleteConfirm" xml:space="preserve">
+    <value>"{0}" 프리셋을 삭제하시겠습니까?</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>저장</value>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>확인</value>
+  </data>
+  <data name="TrayRetry" xml:space="preserve">
+    <value>다시 연결</value>
+  </data>
+  <data name="TrayScreenOff" xml:space="preserve">
+    <value>화면 끄기</value>
+  </data>
+  <data name="TrayPresets" xml:space="preserve">
+    <value>프리셋</value>
+  </data>
+  <data name="TrayCheckUpdates" xml:space="preserve">
+    <value>업데이트 확인</value>
+  </data>
+  <data name="TrayAbout" xml:space="preserve">
+    <value>정보</value>
+  </data>
+  <data name="TabDiagnostics" xml:space="preserve">
+    <value>진단</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>정보</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>버전 {0} · MIT License</value>
+  </data>
+  <data name="AboutNotAffiliated" xml:space="preserve">
+    <value>Corsair와 제휴 관계가 없습니다.</value>
+  </data>
+  <data name="AboutProjectPage" xml:space="preserve">
+    <value>프로젝트 페이지</value>
+  </data>
+  <data name="AboutSettingsFolder" xml:space="preserve">
+    <value>설정 폴더(삭제하면 모든 데이터가 제거됩니다)</value>
+  </data>
+  <data name="CopyTooltip" xml:space="preserve">
+    <value>복사</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>복사됨</value>
+  </data>
+  <data name="OpenTooltip" xml:space="preserve">
+    <value>열기</value>
+  </data>
+  <data name="AboutCheckUpdates" xml:space="preserve">
+    <value>업데이트 확인</value>
+  </data>
+  <data name="NoticeStillRunning" xml:space="preserve">
+    <value>EdgeStripControl이 알림 영역에서 계속 실행 중입니다.</value>
+  </data>
+  <data name="DiagReadAgain" xml:space="preserve">
+    <value>다시 읽기</value>
+  </data>
+  <data name="DiagSelfCheck" xml:space="preserve">
+    <value>자체 검사 실행</value>
+  </data>
+  <data name="DiagCopy" xml:space="preserve">
+    <value>클립보드에 복사</value>
+  </data>
+  <data name="SetTextSize" xml:space="preserve">
+    <value>글자 크기</value>
+  </data>
+  <data name="SetTextSmall" xml:space="preserve">
+    <value>작게</value>
+  </data>
+  <data name="SetTextMedium" xml:space="preserve">
+    <value>보통</value>
+  </data>
+  <data name="SetTextLarge" xml:space="preserve">
+    <value>크게</value>
+  </data>
+  <data name="TrayStatusScreenOff" xml:space="preserve">
+    <value>EdgeStripControl · 화면 꺼짐</value>
+  </data>
+  <data name="TrayStatusNoDisplay" xml:space="preserve">
+    <value>EdgeStripControl · 화면 감지 안 됨</value>
+  </data>
+  <data name="TrayScreenOn" xml:space="preserve">
+    <value>화면 켜기</value>
+  </data>
+  <data name="PanelOffTitle" xml:space="preserve">
+    <value>XENEON EDGE가 꺼져 있습니다</value>
+  </data>
+  <data name="PanelOffText" xml:space="preserve">
+    <value>화면이 꺼져 있는 동안에는 디스플레이 설정을 변경할 수 없습니다. 켜면 계속할 수 있습니다.</value>
+  </data>
+  <data name="PanelOffButton" xml:space="preserve">
+    <value>화면 켜기</value>
+  </data>
+  <data name="PanelNoDisplayTitle" xml:space="preserve">
+    <value>XENEON EDGE 화면이 감지되지 않습니다</value>
+  </data>
+  <data name="PanelNoDisplayText" xml:space="preserve">
+    <value>다음 항목을 확인하세요.</value>
+  </data>
+  <data name="PanelNoDisplayChecks" xml:space="preserve">
+    <value>HDMI와 USB로 연결한 경우: HDMI 케이블 양쪽 끝이 제대로 연결되어 있는지 확인하세요.
+USB-C 케이블 하나로 연결한 경우: 기본 제공 USB4 케이블이나 영상 전송을 지원하는 USB-C 케이블을 사용하세요(충전 전용 케이블로는 화면이 전송되지 않습니다).
+컴퓨터의 USB-C 포트가 DisplayPort Alt Mode를 지원해야 합니다(포트 옆에 보통 DP 또는 Thunderbolt 표시가 있습니다).
+Windows에서 이 화면으로 출력하고 있는지 확인하세요: Windows 로고 키+P를 눌러 "확장"을 선택하고, "설정 &gt; 시스템 &gt; 디스플레이"에서 이 디스플레이가 사용으로 설정되어 있는지 확인하세요.
+그래도 화면이 나오지 않으면 디스플레이 케이블을 뽑았다가 다시 연결하세요.</value>
+  </data>
+  <data name="PowerFailedText" xml:space="preserve">
+    <value>화면 전원을 전환하지 못했습니다. 다시 시도하세요.</value>
+  </data>
+  <data name="PowerUnavailableText" xml:space="preserve">
+    <value>화면 전원을 제어할 수 없습니다. 디스플레이 케이블이 연결되어 있는지 확인하세요.</value>
+  </data>
+  <data name="PowerUnpairedText" xml:space="preserve">
+    <value>#1의 화면을 식별할 수 없어 화면 전원을 제어할 수 없습니다.</value>
+  </data>
+  <data name="BannerTouchMapping" xml:space="preserve">
+    <value>터치가 XENEON EDGE 화면에 매핑되지 않아 다른 화면에서 반응할 수 있습니다.</value>
+  </data>
+  <data name="TouchToolMissingText" xml:space="preserve">
+    <value>Windows 터치 매핑 도구를 찾을 수 없습니다. "제어판 &gt; 태블릿 PC 설정"을 열고 "디스플레이" 탭에서 "설정"을 선택한 다음, 안내에 따라 XENEON EDGE 화면을 터치하세요.</value>
+  </data>
+</root>

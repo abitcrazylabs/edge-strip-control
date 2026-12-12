@@ -1,0 +1,133 @@
+M:System.Diagnostics.Process.Start;Starting external processes is prohibited. The only exceptions are ShellLauncher.Open in Platform/System/ShellLauncher.cs (fixed targets only) and TouchMappingLauncher.Open in Platform/Touch/TouchMappingLauncher.cs (MultiDigiMon.exe -touch only).
+M:System.Diagnostics.Process.Start(System.Diagnostics.ProcessStartInfo);Starting external processes is prohibited. The only exceptions are ShellLauncher.Open in Platform/System/ShellLauncher.cs (fixed targets only) and TouchMappingLauncher.Open in Platform/Touch/TouchMappingLauncher.cs (MultiDigiMon.exe -touch only).
+M:System.Diagnostics.Process.Start(System.String);Starting external processes is prohibited. The only exceptions are ShellLauncher.Open in Platform/System/ShellLauncher.cs (fixed targets only) and TouchMappingLauncher.Open in Platform/Touch/TouchMappingLauncher.cs (MultiDigiMon.exe -touch only).
+M:System.Diagnostics.Process.Start(System.String,System.String);Starting external processes is prohibited. The only exceptions are ShellLauncher.Open in Platform/System/ShellLauncher.cs (fixed targets only) and TouchMappingLauncher.Open in Platform/Touch/TouchMappingLauncher.cs (MultiDigiMon.exe -touch only).
+M:System.Diagnostics.Process.Start(System.String,System.String,System.Security.SecureString,System.String);Starting external processes is prohibited. The only exceptions are ShellLauncher.Open in Platform/System/ShellLauncher.cs (fixed targets only) and TouchMappingLauncher.Open in Platform/Touch/TouchMappingLauncher.cs (MultiDigiMon.exe -touch only).
+M:System.Diagnostics.Process.Start(System.String,System.String,System.String,System.Security.SecureString,System.String);Starting external processes is prohibited. The only exceptions are ShellLauncher.Open in Platform/System/ShellLauncher.cs (fixed targets only) and TouchMappingLauncher.Open in Platform/Touch/TouchMappingLauncher.cs (MultiDigiMon.exe -touch only).
+T:System.Diagnostics.ProcessStartInfo;Starting external processes is prohibited. The only exceptions are ShellLauncher.Open in Platform/System/ShellLauncher.cs (fixed targets only) and TouchMappingLauncher.Open in Platform/Touch/TouchMappingLauncher.cs (MultiDigiMon.exe -touch only).
+T:Microsoft.VisualBasic.Interaction;Shell and related helpers are prohibited; they can start external processes.
+T:System.Management.Automation.PowerShell;PowerShell is prohibited.
+T:System.Management.Automation.Runspaces.RunspaceFactory;PowerShell is prohibited.
+M:System.Reflection.Assembly.Load(System.Byte[]);Loading assemblies at runtime is prohibited.
+M:System.Reflection.Assembly.Load(System.Byte[],System.Byte[]);Loading assemblies at runtime is prohibited.
+M:System.Reflection.Assembly.Load(System.Byte[],System.Byte[],System.Security.Policy.Evidence);Loading assemblies at runtime is prohibited.
+M:System.Reflection.Assembly.Load(System.Byte[],System.Byte[],System.Security.SecurityContextSource);Loading assemblies at runtime is prohibited.
+M:System.Reflection.Assembly.Load(System.Reflection.AssemblyName);Loading assemblies at runtime is prohibited.
+M:System.Reflection.Assembly.Load(System.Reflection.AssemblyName,System.Security.Policy.Evidence);Loading assemblies at runtime is prohibited.
+M:System.Reflection.Assembly.Load(System.String);Loading assemblies at runtime is prohibited.
+M:System.Reflection.Assembly.Load(System.String,System.Security.Policy.Evidence);Loading assemblies at runtime is prohibited.
+M:System.Reflection.Assembly.LoadFrom(System.String);Loading assemblies at runtime is prohibited.
+M:System.Reflection.Assembly.LoadFrom(System.String,System.Byte[],System.Configuration.Assemblies.AssemblyHashAlgorithm);Loading assemblies at runtime is prohibited.
+M:System.Reflection.Assembly.LoadFrom(System.String,System.Security.Policy.Evidence);Loading assemblies at runtime is prohibited.
+M:System.Reflection.Assembly.LoadFrom(System.String,System.Security.Policy.Evidence,System.Byte[],System.Configuration.Assemblies.AssemblyHashAlgorithm);Loading assemblies at runtime is prohibited.
+M:System.Reflection.Assembly.LoadFile(System.String);Loading assemblies at runtime is prohibited.
+M:System.Reflection.Assembly.LoadFile(System.String,System.Security.Policy.Evidence);Loading assemblies at runtime is prohibited.
+M:System.Reflection.Assembly.UnsafeLoadFrom(System.String);Loading assemblies at runtime is prohibited.
+M:System.Reflection.Assembly.LoadWithPartialName(System.String);Loading assemblies at runtime is prohibited.
+M:System.Reflection.Assembly.LoadWithPartialName(System.String,System.Security.Policy.Evidence);Loading assemblies at runtime is prohibited.
+M:System.Reflection.Assembly.ReflectionOnlyLoad(System.Byte[]);Loading assemblies at runtime is prohibited.
+M:System.Reflection.Assembly.ReflectionOnlyLoad(System.String);Loading assemblies at runtime is prohibited.
+M:System.Reflection.Assembly.ReflectionOnlyLoadFrom(System.String);Loading assemblies at runtime is prohibited.
+M:System.AppDomain.Load(System.Byte[]);Loading assemblies at runtime is prohibited.
+M:System.AppDomain.Load(System.Byte[],System.Byte[]);Loading assemblies at runtime is prohibited.
+M:System.AppDomain.Load(System.Byte[],System.Byte[],System.Security.Policy.Evidence);Loading assemblies at runtime is prohibited.
+M:System.AppDomain.Load(System.Reflection.AssemblyName);Loading assemblies at runtime is prohibited.
+M:System.AppDomain.Load(System.Reflection.AssemblyName,System.Security.Policy.Evidence);Loading assemblies at runtime is prohibited.
+M:System.AppDomain.Load(System.String);Loading assemblies at runtime is prohibited.
+M:System.AppDomain.Load(System.String,System.Security.Policy.Evidence);Loading assemblies at runtime is prohibited.
+M:System.AppDomain.ExecuteAssembly(System.String);Executing assemblies at runtime is prohibited.
+M:System.AppDomain.ExecuteAssembly(System.String,System.Security.Policy.Evidence);Executing assemblies at runtime is prohibited.
+M:System.AppDomain.ExecuteAssembly(System.String,System.Security.Policy.Evidence,System.String[]);Executing assemblies at runtime is prohibited.
+M:System.AppDomain.ExecuteAssembly(System.String,System.Security.Policy.Evidence,System.String[],System.Byte[],System.Configuration.Assemblies.AssemblyHashAlgorithm);Executing assemblies at runtime is prohibited.
+M:System.AppDomain.ExecuteAssembly(System.String,System.String[]);Executing assemblies at runtime is prohibited.
+M:System.AppDomain.ExecuteAssembly(System.String,System.String[],System.Byte[],System.Configuration.Assemblies.AssemblyHashAlgorithm);Executing assemblies at runtime is prohibited.
+M:System.AppDomain.ExecuteAssemblyByName(System.Reflection.AssemblyName,System.Security.Policy.Evidence,System.String[]);Executing assemblies at runtime is prohibited.
+M:System.AppDomain.ExecuteAssemblyByName(System.Reflection.AssemblyName,System.String[]);Executing assemblies at runtime is prohibited.
+M:System.AppDomain.ExecuteAssemblyByName(System.String);Executing assemblies at runtime is prohibited.
+M:System.AppDomain.ExecuteAssemblyByName(System.String,System.Security.Policy.Evidence);Executing assemblies at runtime is prohibited.
+M:System.AppDomain.ExecuteAssemblyByName(System.String,System.Security.Policy.Evidence,System.String[]);Executing assemblies at runtime is prohibited.
+M:System.AppDomain.ExecuteAssemblyByName(System.String,System.String[]);Executing assemblies at runtime is prohibited.
+M:System.AppDomain.CreateInstance(System.String,System.String);Creating instances from assembly names is prohibited.
+M:System.AppDomain.CreateInstance(System.String,System.String,System.Boolean,System.Reflection.BindingFlags,System.Reflection.Binder,System.Object[],System.Globalization.CultureInfo,System.Object[]);Creating instances from assembly names is prohibited.
+M:System.AppDomain.CreateInstance(System.String,System.String,System.Boolean,System.Reflection.BindingFlags,System.Reflection.Binder,System.Object[],System.Globalization.CultureInfo,System.Object[],System.Security.Policy.Evidence);Creating instances from assembly names is prohibited.
+M:System.AppDomain.CreateInstance(System.String,System.String,System.Object[]);Creating instances from assembly names is prohibited.
+M:System.AppDomain.CreateInstanceAndUnwrap(System.String,System.String);Creating instances from assembly names is prohibited.
+M:System.AppDomain.CreateInstanceAndUnwrap(System.String,System.String,System.Boolean,System.Reflection.BindingFlags,System.Reflection.Binder,System.Object[],System.Globalization.CultureInfo,System.Object[]);Creating instances from assembly names is prohibited.
+M:System.AppDomain.CreateInstanceAndUnwrap(System.String,System.String,System.Boolean,System.Reflection.BindingFlags,System.Reflection.Binder,System.Object[],System.Globalization.CultureInfo,System.Object[],System.Security.Policy.Evidence);Creating instances from assembly names is prohibited.
+M:System.AppDomain.CreateInstanceAndUnwrap(System.String,System.String,System.Object[]);Creating instances from assembly names is prohibited.
+M:System.AppDomain.CreateInstanceFrom(System.String,System.String);Creating instances from assembly files is prohibited.
+M:System.AppDomain.CreateInstanceFrom(System.String,System.String,System.Boolean,System.Reflection.BindingFlags,System.Reflection.Binder,System.Object[],System.Globalization.CultureInfo,System.Object[]);Creating instances from assembly files is prohibited.
+M:System.AppDomain.CreateInstanceFrom(System.String,System.String,System.Boolean,System.Reflection.BindingFlags,System.Reflection.Binder,System.Object[],System.Globalization.CultureInfo,System.Object[],System.Security.Policy.Evidence);Creating instances from assembly files is prohibited.
+M:System.AppDomain.CreateInstanceFrom(System.String,System.String,System.Object[]);Creating instances from assembly files is prohibited.
+M:System.AppDomain.CreateInstanceFromAndUnwrap(System.String,System.String);Creating instances from assembly files is prohibited.
+M:System.AppDomain.CreateInstanceFromAndUnwrap(System.String,System.String,System.Boolean,System.Reflection.BindingFlags,System.Reflection.Binder,System.Object[],System.Globalization.CultureInfo,System.Object[]);Creating instances from assembly files is prohibited.
+M:System.AppDomain.CreateInstanceFromAndUnwrap(System.String,System.String,System.Boolean,System.Reflection.BindingFlags,System.Reflection.Binder,System.Object[],System.Globalization.CultureInfo,System.Object[],System.Security.Policy.Evidence);Creating instances from assembly files is prohibited.
+M:System.AppDomain.CreateInstanceFromAndUnwrap(System.String,System.String,System.Object[]);Creating instances from assembly files is prohibited.
+M:System.AppDomain.CreateDomain(System.String);Creating application domains is prohibited.
+M:System.AppDomain.CreateDomain(System.String,System.Security.Policy.Evidence);Creating application domains is prohibited.
+M:System.AppDomain.CreateDomain(System.String,System.Security.Policy.Evidence,System.AppDomainSetup);Creating application domains is prohibited.
+M:System.AppDomain.CreateDomain(System.String,System.Security.Policy.Evidence,System.AppDomainSetup,System.Security.PermissionSet,System.Security.Policy.StrongName[]);Creating application domains is prohibited.
+M:System.AppDomain.CreateDomain(System.String,System.Security.Policy.Evidence,System.String,System.String,System.Boolean);Creating application domains is prohibited.
+M:System.AppDomain.CreateDomain(System.String,System.Security.Policy.Evidence,System.String,System.String,System.Boolean,System.AppDomainInitializer,System.String[]);Creating application domains is prohibited.
+M:System.AppDomain.DefineDynamicAssembly(System.Reflection.AssemblyName,System.Reflection.Emit.AssemblyBuilderAccess);Generating code at runtime is prohibited.
+M:System.AppDomain.DefineDynamicAssembly(System.Reflection.AssemblyName,System.Reflection.Emit.AssemblyBuilderAccess,System.Collections.Generic.IEnumerable{System.Reflection.Emit.CustomAttributeBuilder});Generating code at runtime is prohibited.
+M:System.AppDomain.DefineDynamicAssembly(System.Reflection.AssemblyName,System.Reflection.Emit.AssemblyBuilderAccess,System.Collections.Generic.IEnumerable{System.Reflection.Emit.CustomAttributeBuilder},System.Security.SecurityContextSource);Generating code at runtime is prohibited.
+M:System.AppDomain.DefineDynamicAssembly(System.Reflection.AssemblyName,System.Reflection.Emit.AssemblyBuilderAccess,System.Security.PermissionSet,System.Security.PermissionSet,System.Security.PermissionSet);Generating code at runtime is prohibited.
+M:System.AppDomain.DefineDynamicAssembly(System.Reflection.AssemblyName,System.Reflection.Emit.AssemblyBuilderAccess,System.Security.Policy.Evidence);Generating code at runtime is prohibited.
+M:System.AppDomain.DefineDynamicAssembly(System.Reflection.AssemblyName,System.Reflection.Emit.AssemblyBuilderAccess,System.Security.Policy.Evidence,System.Security.PermissionSet,System.Security.PermissionSet,System.Security.PermissionSet);Generating code at runtime is prohibited.
+M:System.AppDomain.DefineDynamicAssembly(System.Reflection.AssemblyName,System.Reflection.Emit.AssemblyBuilderAccess,System.String);Generating code at runtime is prohibited.
+M:System.AppDomain.DefineDynamicAssembly(System.Reflection.AssemblyName,System.Reflection.Emit.AssemblyBuilderAccess,System.String,System.Boolean,System.Collections.Generic.IEnumerable{System.Reflection.Emit.CustomAttributeBuilder});Generating code at runtime is prohibited.
+M:System.AppDomain.DefineDynamicAssembly(System.Reflection.AssemblyName,System.Reflection.Emit.AssemblyBuilderAccess,System.String,System.Security.PermissionSet,System.Security.PermissionSet,System.Security.PermissionSet);Generating code at runtime is prohibited.
+M:System.AppDomain.DefineDynamicAssembly(System.Reflection.AssemblyName,System.Reflection.Emit.AssemblyBuilderAccess,System.String,System.Security.Policy.Evidence);Generating code at runtime is prohibited.
+M:System.AppDomain.DefineDynamicAssembly(System.Reflection.AssemblyName,System.Reflection.Emit.AssemblyBuilderAccess,System.String,System.Security.Policy.Evidence,System.Security.PermissionSet,System.Security.PermissionSet,System.Security.PermissionSet);Generating code at runtime is prohibited.
+M:System.AppDomain.DefineDynamicAssembly(System.Reflection.AssemblyName,System.Reflection.Emit.AssemblyBuilderAccess,System.String,System.Security.Policy.Evidence,System.Security.PermissionSet,System.Security.PermissionSet,System.Security.PermissionSet,System.Boolean);Generating code at runtime is prohibited.
+M:System.AppDomain.DefineDynamicAssembly(System.Reflection.AssemblyName,System.Reflection.Emit.AssemblyBuilderAccess,System.String,System.Security.Policy.Evidence,System.Security.PermissionSet,System.Security.PermissionSet,System.Security.PermissionSet,System.Boolean,System.Collections.Generic.IEnumerable{System.Reflection.Emit.CustomAttributeBuilder});Generating code at runtime is prohibited.
+M:System.Activator.CreateInstance(System.String,System.String);Creating instances from assembly names is prohibited.
+M:System.Activator.CreateInstance(System.String,System.String,System.Boolean,System.Reflection.BindingFlags,System.Reflection.Binder,System.Object[],System.Globalization.CultureInfo,System.Object[]);Creating instances from assembly names is prohibited.
+M:System.Activator.CreateInstance(System.String,System.String,System.Boolean,System.Reflection.BindingFlags,System.Reflection.Binder,System.Object[],System.Globalization.CultureInfo,System.Object[],System.Security.Policy.Evidence);Creating instances from assembly names is prohibited.
+M:System.Activator.CreateInstance(System.String,System.String,System.Object[]);Creating instances from assembly names is prohibited.
+M:System.Activator.CreateInstanceFrom(System.AppDomain,System.String,System.String);Creating instances from assembly files is prohibited.
+M:System.Activator.CreateInstanceFrom(System.AppDomain,System.String,System.String,System.Boolean,System.Reflection.BindingFlags,System.Reflection.Binder,System.Object[],System.Globalization.CultureInfo,System.Object[]);Creating instances from assembly files is prohibited.
+M:System.Activator.CreateInstanceFrom(System.AppDomain,System.String,System.String,System.Boolean,System.Reflection.BindingFlags,System.Reflection.Binder,System.Object[],System.Globalization.CultureInfo,System.Object[],System.Security.Policy.Evidence);Creating instances from assembly files is prohibited.
+M:System.Activator.CreateInstanceFrom(System.String,System.String);Creating instances from assembly files is prohibited.
+M:System.Activator.CreateInstanceFrom(System.String,System.String,System.Boolean,System.Reflection.BindingFlags,System.Reflection.Binder,System.Object[],System.Globalization.CultureInfo,System.Object[]);Creating instances from assembly files is prohibited.
+M:System.Activator.CreateInstanceFrom(System.String,System.String,System.Boolean,System.Reflection.BindingFlags,System.Reflection.Binder,System.Object[],System.Globalization.CultureInfo,System.Object[],System.Security.Policy.Evidence);Creating instances from assembly files is prohibited.
+M:System.Activator.CreateInstanceFrom(System.String,System.String,System.Object[]);Creating instances from assembly files is prohibited.
+M:System.Activator.CreateComInstanceFrom(System.String,System.String);Creating instances from assembly files is prohibited.
+M:System.Activator.CreateComInstanceFrom(System.String,System.String,System.Byte[],System.Configuration.Assemblies.AssemblyHashAlgorithm);Creating instances from assembly files is prohibited.
+M:System.Runtime.InteropServices.Marshal.GetDelegateForFunctionPointer(System.IntPtr,System.Type);Calling dynamically resolved native functions is prohibited; declare P/Invoke in Platform/Native.
+M:System.Runtime.InteropServices.Marshal.GetDelegateForFunctionPointer``1(System.IntPtr);Calling dynamically resolved native functions is prohibited; declare P/Invoke in Platform/Native.
+T:System.Reflection.Emit.AssemblyBuilder;Generating code at runtime is prohibited.
+T:System.Reflection.Emit.DynamicMethod;Generating code at runtime is prohibited.
+T:System.CodeDom.Compiler.CodeDomProvider;Compiling code at runtime is prohibited.
+T:Microsoft.CSharp.CSharpCodeProvider;Compiling code at runtime is prohibited.
+T:Microsoft.VisualBasic.VBCodeProvider;Compiling code at runtime is prohibited.
+T:System.Net.WebClient;The program never uses the network; there are no exceptions.
+T:System.Net.WebRequest;The program never uses the network; there are no exceptions.
+T:System.Net.HttpWebRequest;The program never uses the network; there are no exceptions.
+T:System.Net.FtpWebRequest;The program never uses the network; there are no exceptions.
+T:System.Net.HttpListener;The program never uses the network; there are no exceptions.
+T:System.Net.Dns;The program never uses the network; there are no exceptions.
+T:System.Net.Sockets.Socket;The program never uses the network; there are no exceptions.
+T:System.Net.Sockets.TcpClient;The program never uses the network; there are no exceptions.
+T:System.Net.Sockets.TcpListener;The program never uses the network; there are no exceptions.
+T:System.Net.Sockets.UdpClient;The program never uses the network; there are no exceptions.
+T:System.Net.NetworkInformation.Ping;The program never uses the network; there are no exceptions.
+T:System.Net.Mail.SmtpClient;The program never uses the network; there are no exceptions.
+T:System.Net.WebSockets.ClientWebSocket;The program never uses the network; there are no exceptions.
+T:System.Net.Http.HttpClient;The program never uses the network; there are no exceptions.
+T:System.Net.Http.HttpClientHandler;The program never uses the network; there are no exceptions.
+T:System.Net.Http.HttpMessageInvoker;The program never uses the network; there are no exceptions.
+F:Microsoft.Win32.Registry.LocalMachine;HKLM access is prohibited. The only exception is the read-only touch-mapping query in Platform/Touch/TouchMappingQuery.cs.
+M:Microsoft.Win32.Registry.SetValue(System.String,System.String,System.Object);Use RegistryKey on HKCU instead; path-based registry access can reach HKLM.
+M:Microsoft.Win32.Registry.SetValue(System.String,System.String,System.Object,Microsoft.Win32.RegistryValueKind);Use RegistryKey on HKCU instead; path-based registry access can reach HKLM.
+M:Microsoft.Win32.Registry.GetValue(System.String,System.String,System.Object);Use RegistryKey on HKCU instead; path-based registry access can reach HKLM.
+M:Microsoft.Win32.RegistryKey.OpenBaseKey(Microsoft.Win32.RegistryHive,Microsoft.Win32.RegistryView);Opening registry hives directly can reach HKLM; use Registry.CurrentUser.
+M:Microsoft.Win32.RegistryKey.OpenRemoteBaseKey(Microsoft.Win32.RegistryHive,System.String);Remote registry access is prohibited.
+M:Microsoft.Win32.RegistryKey.OpenRemoteBaseKey(Microsoft.Win32.RegistryHive,System.String,Microsoft.Win32.RegistryView);Remote registry access is prohibited.
+T:System.Runtime.Serialization.Formatters.Binary.BinaryFormatter;Unsafe deserialization is prohibited; use DataContractJsonSerializer.
+T:System.Runtime.Serialization.NetDataContractSerializer;Unsafe deserialization is prohibited; use DataContractJsonSerializer.
+T:System.Runtime.Serialization.Formatters.Soap.SoapFormatter;Unsafe deserialization is prohibited; use DataContractJsonSerializer.
+T:System.Web.UI.LosFormatter;Unsafe deserialization is prohibited; use DataContractJsonSerializer.
+T:System.Web.UI.ObjectStateFormatter;Unsafe deserialization is prohibited; use DataContractJsonSerializer.
+T:System.Web.Script.Serialization.JavaScriptSerializer;Type-resolving deserialization is prohibited; use DataContractJsonSerializer.

@@ -1,0 +1,182 @@
+name: Release
+
+# Builds the release zip and creates a DRAFT GitHub release. Nothing is published
+# automatically: review the draft, add the VirusTotal link, then publish it by hand.
+#
+# - Push a tag vX.Y.Z (must match <Version> in the project file) for a real release.
+# - Run manually (workflow_dispatch) for a test build: it creates a draft titled
+#   "[TEST BUILD]" without a tag. Delete the draft after checking it.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+# Read-only by default; the release job asks for the extra permissions it needs.
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
+  PROJECT_FILE: src/EdgeStripControl/EdgeStripControl.csproj
+  BUILD_OUTPUT: src/EdgeStripControl/bin/Release/net48
+
+jobs:
+  release:
+    name: Build and draft release
+    runs-on: windows-2025
+    timeout-minutes: 20
+    permissions:
+      contents: write     # create the draft release
+      id-token: write     # sign the build provenance attestation
+      attestations: write # store the build provenance attestation
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET SDK (from global.json)
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Restore (locked mode)
+        run: dotnet restore EdgeStripControl.sln --locked-mode
+
+      - name: Build (Release)
+        run: dotnet build EdgeStripControl.sln --configuration Release --no-restore
+
+      - name: Package zip and checksums
+        id: package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          # Version from the project file.
+          [xml]$project = Get-Content -Raw $env:PROJECT_FILE
+          $version = @($project.Project.PropertyGroup | ForEach-Object { $_.Version } | Where-Object { $_ })[0]
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Invalid <Version> in project file: '$version'" }
+
+          # A pushed tag must match the project version.
+          if ($env:GITHUB_EVENT_NAME -eq "push" -and $env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Tag $env:GITHUB_REF_NAME does not match project version v$version."
+          }
+
+          # Exactly two files go into the zip.
+          $files = @("EdgeStripControl.exe", "EdgeStripControl.exe.config")
+          foreach ($file in $files) {
+            if (-not (Test-Path (Join-Path $env:BUILD_OUTPUT $file))) { throw "Missing build output: $file" }
+          }
+          $exe = (Resolve-Path (Join-Path $env:BUILD_OUTPUT "EdgeStripControl.exe")).Path
+          $productVersion = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($exe).ProductVersion
+          if (-not $productVersion.StartsWith($version)) { throw "Executable version $productVersion does not match $version." }
+
+          $dist = Join-Path $env:RUNNER_TEMP "dist"
+          $stage = Join-Path $env:RUNNER_TEMP "stage"
+          New-Item -ItemType Directory -Force -Path $dist, $stage | Out-Null
+          foreach ($file in $files) { Copy-Item (Join-Path $env:BUILD_OUTPUT $file) $stage }
+
+          $zipName = "EdgeStripControl-$version.zip"
+          $zip = Join-Path $dist $zipName
+          Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $zip
+
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $archive = [System.IO.Compression.ZipFile]::OpenRead($zip)
+          try { $entries = @($archive.Entries | ForEach-Object { $_.FullName } | Sort-Object) }
+          finally { $archive.Dispose() }
+          if (($entries -join "|") -ne (($files | Sort-Object) -join "|")) { throw "Unexpected zip content: $($entries -join ', ')" }
+
+          # SHA-256 of the zip and of each file inside it.
+          $lines = @()
+          $lines += "{0}  {1}" -f (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant(), $zipName
+          foreach ($file in $files) {
+            $lines += "{0}  {1}" -f (Get-FileHash (Join-Path $stage $file) -Algorithm SHA256).Hash.ToLowerInvariant(), $file
+          }
+          $sums = Join-Path $dist "SHA256SUMS.txt"
+          Set-Content -Path $sums -Value $lines -Encoding utf8NoBOM
+
+          Write-Host ($lines -join "`n")
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "zip=$zip" >> $env:GITHUB_OUTPUT
+          "sums=$sums" >> $env:GITHUB_OUTPUT
+
+      # Artifact attestations are available only for public repositories on this plan.
+      - name: Attest build provenance
+        if: ${{ !github.event.repository.private }}
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: ${{ steps.package.outputs.zip }}
+
+      - name: Create draft release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.package.outputs.version }}
+          ZIP: ${{ steps.package.outputs.zip }}
+          SUMS: ${{ steps.package.outputs.sums }}
+          IS_PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $version = $env:VERSION
+          $zipName = Split-Path $env:ZIP -Leaf
+
+          # Release notes: this version's section of CHANGELOG.md, then download and verification details.
+          $changelog = Get-Content -Raw CHANGELOG.md
+          $pattern = '(?ms)^## \[' + [regex]::Escape($version) + '\][^\n]*\n(.*?)(?=^## \[|^\[[^\]]+\]:|\z)'
+          $match = [regex]::Match($changelog, $pattern)
+          if (-not $match.Success) { throw "CHANGELOG.md has no section for $version." }
+          $section = $match.Groups[1].Value.Trim()
+
+          $notes = @(
+            $section
+            ""
+            "## Download"
+            ""
+            "Download ``$zipName``, extract it, and keep both files in the same folder."
+            ""
+            "## Checksums (SHA-256)"
+            ""
+            '```'
+            (Get-Content $env:SUMS)
+            '```'
+            ""
+            "**VirusTotal:** _add the report link before publishing_"
+          )
+          if ($env:IS_PRIVATE -ne "true") {
+            $notes += @(
+              ""
+              "Verify the build provenance with the GitHub CLI:"
+              ""
+              '```powershell'
+              "gh attestation verify .\$zipName --repo $env:GITHUB_REPOSITORY"
+              '```'
+            )
+          }
+          $notesFile = Join-Path $env:RUNNER_TEMP "notes.md"
+          Set-Content -Path $notesFile -Value $notes -Encoding utf8NoBOM
+
+          # Title: 0.9.x versions are release candidates (0.9.0 = RC1, 0.9.1 = RC2, ...).
+          $title = "EdgeStripControl $version"
+          if ($version -match '^0\.9\.(\d+)$') {
+            $rc = [int]$Matches[1] + 1
+            $title = "$title - Release Candidate $rc (RC$rc)"
+          }
+
+          $arguments = @("release", "create", "v$version", $env:ZIP, $env:SUMS,
+                         "--repo", $env:GITHUB_REPOSITORY, "--draft", "--notes-file", $notesFile)
+          if ($version.StartsWith("0.")) { $arguments += "--prerelease" }
+          if ($env:GITHUB_EVENT_NAME -ne "push") {
+            $title = "[TEST BUILD] $title"
+            $arguments += @("--target", $env:GITHUB_SHA)
+          }
+          $arguments += @("--title", $title)
+
+          & gh @arguments
+          if ($LASTEXITCODE -ne 0) { throw "gh release create failed." }

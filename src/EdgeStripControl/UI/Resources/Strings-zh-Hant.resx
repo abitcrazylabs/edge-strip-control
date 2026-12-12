@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TrayStatusNotConnected" xml:space="preserve">
+    <value>EdgeStripControl · 未連接</value>
+  </data>
+  <data name="TrayQuit" xml:space="preserve">
+    <value>結束</value>
+  </data>
+  <data name="SettingsRecoveredText" xml:space="preserve">
+    <value>無法讀取設定檔，已另存為 settings.bad.json，並改用預設設定。</value>
+  </data>
+  <data name="SettingsNewerVersionText" xml:space="preserve">
+    <value>設定檔由較新版本建立，將使用預設設定，且不會修改該檔案。</value>
+  </data>
+  <data name="SettingsUnavailableText" xml:space="preserve">
+    <value>無法存取設定資料夾，將使用預設設定，變更不會被儲存。</value>
+  </data>
+  <data name="AppConfigCreatedText" xml:space="preserve">
+    <value>已補回 EdgeStripControl.exe.config。如果文字模糊，請重新啟動 EdgeStripControl。</value>
+  </data>
+  <data name="AppConfigMissingText" xml:space="preserve">
+    <value>請將 EdgeStripControl.exe.config 與 EdgeStripControl.exe 放在同一個資料夾，否則文字可能模糊。</value>
+  </data>
+  <data name="UnexpectedErrorText" xml:space="preserve">
+    <value>發生未預期的錯誤。如果再次發生，請重新啟動 EdgeStripControl。</value>
+  </data>
+  <data name="TrayStatusConnected" xml:space="preserve">
+    <value>EdgeStripControl · 已連線</value>
+  </data>
+  <data name="TrayStatusConnecting" xml:space="preserve">
+    <value>EdgeStripControl · 連線中…</value>
+  </data>
+  <data name="TrayStatusError" xml:space="preserve">
+    <value>EdgeStripControl · 裝置錯誤</value>
+  </data>
+  <data name="TrayOpen" xml:space="preserve">
+    <value>開啟 EdgeStripControl</value>
+  </data>
+  <data name="DeviceName" xml:space="preserve">
+    <value>XENEON EDGE</value>
+  </data>
+  <data name="Power" xml:space="preserve">
+    <value>電源開關</value>
+  </data>
+  <data name="TabDisplay" xml:space="preserve">
+    <value>顯示</value>
+  </data>
+  <data name="TabSettings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="StatusUpToDate" xml:space="preserve">
+    <value>已是最新設定</value>
+  </data>
+  <data name="StatusApplying" xml:space="preserve">
+    <value>套用中…</value>
+  </data>
+  <data name="StatusApplied" xml:space="preserve">
+    <value>已套用</value>
+  </data>
+  <data name="StatusPending" xml:space="preserve">
+    <value>尚未套用的變更</value>
+  </data>
+  <data name="StatusApplyFailed" xml:space="preserve">
+    <value>無法套用變更，螢幕維持原本的設定。</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>套用</value>
+  </data>
+  <data name="Brightness" xml:space="preserve">
+    <value>亮度</value>
+  </data>
+  <data name="Contrast" xml:space="preserve">
+    <value>對比</value>
+  </data>
+  <data name="Backlight" xml:space="preserve">
+    <value>背光</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>色彩</value>
+  </data>
+  <data name="Red" xml:space="preserve">
+    <value>紅</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>綠</value>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>藍</value>
+  </data>
+  <data name="PanelNotFoundTitle" xml:space="preserve">
+    <value>找不到 XENEON EDGE</value>
+  </data>
+  <data name="PanelNotFoundText" xml:space="preserve">
+    <value>請以 USB 連接 XENEON EDGE。連接後會自動偵測。</value>
+  </data>
+  <data name="PanelConnectingTitle" xml:space="preserve">
+    <value>連線中…</value>
+  </data>
+  <data name="PanelErrorTitle" xml:space="preserve">
+    <value>無法與 XENEON EDGE 通訊</value>
+  </data>
+  <data name="PanelErrorButton" xml:space="preserve">
+    <value>重試</value>
+  </data>
+  <data name="MultiTitle" xml:space="preserve">
+    <value>偵測到多台 EDGE</value>
+  </data>
+  <data name="MultiText" xml:space="preserve">
+    <value>偵測到多台 XENEON EDGE。目前版本只控制第一台（#1）。</value>
+  </data>
+  <data name="IcueBlockingText" xml:space="preserve">
+    <value>無法存取 XENEON EDGE。iCUE 正在執行，可能正在使用這台裝置，請先結束 iCUE 再重試。</value>
+  </data>
+  <data name="StatusApplyFailedIcue" xml:space="preserve">
+    <value>無法套用變更。iCUE 正在執行，可能正在使用 XENEON EDGE，請先結束 iCUE 再重試。</value>
+  </data>
+  <data name="NoticeIcueTitle" xml:space="preserve">
+    <value>iCUE 正在執行</value>
+  </data>
+  <data name="Preset" xml:space="preserve">
+    <value>範本</value>
+  </data>
+  <data name="PresetCustom" xml:space="preserve">
+    <value>自訂</value>
+  </data>
+  <data name="PresetInitial" xml:space="preserve">
+    <value>我的初始值</value>
+  </data>
+  <data name="PresetNameDefault" xml:space="preserve">
+    <value>出廠設定</value>
+  </data>
+  <data name="PresetNameVivid" xml:space="preserve">
+    <value>鮮豔色彩</value>
+  </data>
+  <data name="PresetNameCinema" xml:space="preserve">
+    <value>電影情境</value>
+  </data>
+  <data name="PresetNameOffice" xml:space="preserve">
+    <value>文書處理</value>
+  </data>
+  <data name="PresetNameLowBlue" xml:space="preserve">
+    <value>降低藍光</value>
+  </data>
+  <data name="PresetNameEvening" xml:space="preserve">
+    <value>晚間舒適</value>
+  </data>
+  <data name="PresetNameCool" xml:space="preserve">
+    <value>冷色清晰</value>
+  </data>
+  <data name="PresetNameLowLight" xml:space="preserve">
+    <value>低光面板</value>
+  </data>
+  <data name="PresetSaveTooltip" xml:space="preserve">
+    <value>另存範本</value>
+  </data>
+  <data name="PresetMoreTooltip" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="PresetRename" xml:space="preserve">
+    <value>重新命名…</value>
+  </data>
+  <data name="PresetDelete" xml:space="preserve">
+    <value>刪除</value>
+  </data>
+  <data name="PresetBuiltInLocked" xml:space="preserve">
+    <value>內建範本無法修改</value>
+  </data>
+  <data name="PresetLimit" xml:space="preserve">
+    <value>最多可儲存 {0} 個範本，請先刪除一個再另存。</value>
+  </data>
+  <data name="SetAutoApply" xml:space="preserve">
+    <value>自動套用變更</value>
+  </data>
+  <data name="SetDelay" xml:space="preserve">
+    <value>延遲</value>
+  </data>
+  <data name="SetDelayValue" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="SetSwipe" xml:space="preserve">
+    <value>滑動手勢關閉螢幕</value>
+  </data>
+  <data name="SetFingers" xml:space="preserve">
+    <value>指</value>
+  </data>
+  <data name="SetGestureWarning" xml:space="preserve">
+    <value>Windows 可能也會使用三指、四指滑動。建議改用 5 指，或到 Windows 設定 &gt; 藍牙與裝置 &gt; 觸控，關閉「三指和四指觸控手勢」。</value>
+  </data>
+  <data name="SetTouchMapping" xml:space="preserve">
+    <value>觸控對應</value>
+  </data>
+  <data name="Adjust" xml:space="preserve">
+    <value>調整…</value>
+  </data>
+  <data name="SetTheme" xml:space="preserve">
+    <value>外觀</value>
+  </data>
+  <data name="SetThemeLight" xml:space="preserve">
+    <value>淺色</value>
+  </data>
+  <data name="SetThemeDark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="SetThemeSystem" xml:space="preserve">
+    <value>依系統</value>
+  </data>
+  <data name="SetLanguage" xml:space="preserve">
+    <value>語言</value>
+  </data>
+  <data name="SetStartup" xml:space="preserve">
+    <value>開機時啟動</value>
+  </data>
+  <data name="SetStartupDisabledHint" xml:space="preserve">
+    <value>已在 Windows 的啟動應用程式中停用。打開開關即可重新啟用。</value>
+  </data>
+  <data name="PendingTitle" xml:space="preserve">
+    <value>尚未套用的變更</value>
+  </data>
+  <data name="PendingText" xml:space="preserve">
+    <value>部分變更尚未套用到螢幕。</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>捨棄</value>
+  </data>
+  <data name="SaveTitle" xml:space="preserve">
+    <value>另存範本</value>
+  </data>
+  <data name="SaveName" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="SaveNameRequired" xml:space="preserve">
+    <value>請輸入名稱。</value>
+  </data>
+  <data name="SaveHint" xml:space="preserve">
+    <value>儲存顯示參數。</value>
+  </data>
+  <data name="SaveReplace" xml:space="preserve">
+    <value>已有名為「{0}」的範本，要取代嗎？</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>取代</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>重新命名範本</value>
+  </data>
+  <data name="DeleteConfirm" xml:space="preserve">
+    <value>要刪除範本「{0}」嗎？</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>儲存</value>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>確定</value>
+  </data>
+  <data name="TrayRetry" xml:space="preserve">
+    <value>重試連線</value>
+  </data>
+  <data name="TrayScreenOff" xml:space="preserve">
+    <value>關閉螢幕</value>
+  </data>
+  <data name="TrayPresets" xml:space="preserve">
+    <value>範本</value>
+  </data>
+  <data name="TrayCheckUpdates" xml:space="preserve">
+    <value>檢查更新</value>
+  </data>
+  <data name="TrayAbout" xml:space="preserve">
+    <value>關於</value>
+  </data>
+  <data name="TabDiagnostics" xml:space="preserve">
+    <value>診斷</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>關於</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>版本 {0} · MIT License</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>© 2026 ABITCRAZY LABS（微瘋實驗室）。</value>
+  </data>
+  <data name="AboutNotAffiliated" xml:space="preserve">
+    <value>與 Corsair 無隸屬關係。</value>
+  </data>
+  <data name="AboutProjectPage" xml:space="preserve">
+    <value>專案網頁</value>
+  </data>
+  <data name="AboutSettingsFolder" xml:space="preserve">
+    <value>設定資料夾（刪除即可移除所有資料）</value>
+  </data>
+  <data name="CopyTooltip" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>已複製</value>
+  </data>
+  <data name="OpenTooltip" xml:space="preserve">
+    <value>開啟</value>
+  </data>
+  <data name="AboutCheckUpdates" xml:space="preserve">
+    <value>檢查更新</value>
+  </data>
+  <data name="NoticeStillRunning" xml:space="preserve">
+    <value>EdgeStripControl 仍在系統列執行。</value>
+  </data>
+  <data name="DiagReadAgain" xml:space="preserve">
+    <value>重新讀取</value>
+  </data>
+  <data name="DiagSelfCheck" xml:space="preserve">
+    <value>執行自我檢查</value>
+  </data>
+  <data name="DiagCopy" xml:space="preserve">
+    <value>複製到剪貼簿</value>
+  </data>
+  <data name="SetTextSize" xml:space="preserve">
+    <value>文字大小</value>
+  </data>
+  <data name="SetTextSmall" xml:space="preserve">
+    <value>小</value>
+  </data>
+  <data name="SetTextMedium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="SetTextLarge" xml:space="preserve">
+    <value>大</value>
+  </data>
+  <data name="TrayStatusScreenOff" xml:space="preserve">
+    <value>EdgeStripControl · 螢幕已關閉</value>
+  </data>
+  <data name="TrayStatusNoDisplay" xml:space="preserve">
+    <value>EdgeStripControl · 未偵測到畫面</value>
+  </data>
+  <data name="TrayScreenOn" xml:space="preserve">
+    <value>開啟螢幕</value>
+  </data>
+  <data name="PanelOffTitle" xml:space="preserve">
+    <value>XENEON EDGE 已關閉</value>
+  </data>
+  <data name="PanelOffText" xml:space="preserve">
+    <value>螢幕關閉時無法調整顯示設定。開啟電源後即可繼續調整。</value>
+  </data>
+  <data name="PanelOffButton" xml:space="preserve">
+    <value>開啟螢幕</value>
+  </data>
+  <data name="PanelNoDisplayTitle" xml:space="preserve">
+    <value>未偵測到 XENEON EDGE 的畫面</value>
+  </data>
+  <data name="PanelNoDisplayText" xml:space="preserve">
+    <value>請依序檢查：</value>
+  </data>
+  <data name="PanelNoDisplayChecks" xml:space="preserve">
+    <value>HDMI＋USB 連接時：HDMI 線兩端都已接好。
+USB-C 單線連接時：使用原廠附的 USB4 線，或其他支援影像傳輸的 USB-C 線（只能充電的線無法傳送畫面）。
+電腦的 USB-C 連接埠需支援 DisplayPort Alt Mode（連接埠旁通常有 DP 或 Thunderbolt 標誌）。
+Windows 有輸出畫面到這台螢幕：按 Windows 鍵＋P 選「延伸」，並在「設定 &gt; 系統 &gt; 螢幕」確認已啟用此螢幕。
+仍然沒有畫面時，拔下顯示線再重新接上。</value>
+  </data>
+  <data name="PowerFailedText" xml:space="preserve">
+    <value>無法切換螢幕電源，請再試一次。</value>
+  </data>
+  <data name="PowerUnavailableText" xml:space="preserve">
+    <value>無法控制螢幕電源，請確認顯示線已連接。</value>
+  </data>
+  <data name="PowerUnpairedText" xml:space="preserve">
+    <value>無法辨認 #1 是哪一個螢幕，因此暫時無法控制螢幕電源。</value>
+  </data>
+  <data name="BannerTouchMapping" xml:space="preserve">
+    <value>觸控沒有對應到 XENEON EDGE 的螢幕，碰觸時游標會出現在別的螢幕上。</value>
+  </data>
+  <data name="TouchToolMissingText" xml:space="preserve">
+    <value>找不到 Windows 觸控對應工具。請開啟「控制台 &gt; 平板電腦設定」，在「顯示」分頁按「設定」，再依畫面指示碰觸 XENEON EDGE 的螢幕。</value>
+  </data>
+</root>

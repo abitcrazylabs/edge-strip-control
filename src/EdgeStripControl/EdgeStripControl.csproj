@@ -1,0 +1,93 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Target and output -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>EdgeStripControl</RootNamespace>
+    <AssemblyName>EdgeStripControl</AssemblyName>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Application icon. -->
+    <ApplicationIcon>UI\Resources\Icons\App.ico</ApplicationIcon>
+    <NeutralLanguage>en</NeutralLanguage>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <!-- Product information -->
+  <PropertyGroup>
+    <Version>0.9.0</Version>
+    <Product>EdgeStripControl</Product>
+    <Company>ABITCRAZY LABS</Company>
+    <Authors>ABITCRAZY LABS</Authors>
+    <Copyright>Copyright (c) 2026 ABITCRAZY LABS</Copyright>
+    <Description>System tray utility for the Corsair XENEON EDGE display.</Description>
+  </PropertyGroup>
+
+  <!-- Language and code quality -->
+  <PropertyGroup>
+    <!-- Pinned so that SDK updates never change language behavior. Features that need
+         runtime support missing from .NET Framework 4.8 fail at compile time. -->
+    <LangVersion>14.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <!-- Built-in .NET analyzers: default rule set plus all security rules (as errors). -->
+  <PropertyGroup>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>10.0</AnalysisLevel>
+    <AnalysisModeSecurity>All</AnalysisModeSecurity>
+  </PropertyGroup>
+
+  <!-- Dependencies: restore only from nuget.org (see nuget.config) with a lock file.
+       Reference assemblies come from the installed .NET Framework 4.8 Developer Pack,
+       so no reference-assembly package is downloaded. -->
+  <PropertyGroup>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+  </PropertyGroup>
+
+  <!-- .NET Framework assemblies (part of Windows, not NuGet packages). -->
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+  </ItemGroup>
+
+  <!-- Build-time analyzer only; nothing is copied to the output folder. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+    <AdditionalFiles Include="BannedSymbols.txt" />
+  </ItemGroup>
+
+  <!-- Icons embedded in the executable and loaded from its own resources (no files next to the exe). -->
+  <ItemGroup>
+    <EmbeddedResource Include="UI\Resources\Icons\*.ico" LogicalName="EdgeStripControl.Icons.%(Filename).ico" />
+    <!-- Studio logo for the About window: one small size per theme only. -->
+    <EmbeddedResource Include="UI\Resources\Images\*.png" LogicalName="EdgeStripControl.Images.%(Filename).png" />
+  </ItemGroup>
+
+  <!-- A copy of App.config inside the executable, written next to it only when EdgeStripControl.exe.config is
+       missing (Platform\System\AppConfigFile.cs). -->
+  <ItemGroup>
+    <EmbeddedResource Include="App.config" LogicalName="EdgeStripControl.App.config" />
+  </ItemGroup>
+
+  <!-- User-facing strings: UI\Resources\Strings.resx (English, default) and Strings-<language>.resx.
+       They are read through the hand-written UI\Resources\Strings.cs and UI\Localization\StringTable.cs,
+       which take every language from the main executable (no satellite assemblies).
+       The language files are named with a hyphen (not "Strings.ja.resx") so that the build does not treat
+       them as culture resources; their names inside the executable are fixed here. -->
+  <ItemGroup>
+    <EmbeddedResource Update="UI\Resources\Strings-*.resx" LogicalName="EdgeStripControl.UI.Resources.%(Filename).resources" />
+  </ItemGroup>
+
+</Project>

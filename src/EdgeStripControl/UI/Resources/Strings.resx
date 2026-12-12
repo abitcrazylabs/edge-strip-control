@@ -1,0 +1,844 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>EdgeStripControl</value>
+    <comment>Product name. Tray icon tooltip and dialog titles.</comment>
+  </data>
+  <data name="TrayStatusNotConnected" xml:space="preserve">
+    <value>EdgeStripControl · Not connected</value>
+    <comment>Tray menu status line (disabled item).</comment>
+  </data>
+  <data name="TrayQuit" xml:space="preserve">
+    <value>Quit</value>
+    <comment>Tray menu item that exits the application.</comment>
+  </data>
+  <data name="SettingsRecoveredText" xml:space="preserve">
+    <value>The settings file couldn't be read. It was saved as settings.bad.json and default settings are used.</value>
+    <comment>Tray notification after a corrupt settings file was replaced.</comment>
+  </data>
+  <data name="SettingsNewerVersionText" xml:space="preserve">
+    <value>The settings file was created by a newer version. Default settings are used and the file isn't changed.</value>
+    <comment>Tray notification when the settings file has a newer format.</comment>
+  </data>
+  <data name="SettingsUnavailableText" xml:space="preserve">
+    <value>The settings folder couldn't be accessed. Default settings are used and changes won't be saved.</value>
+    <comment>Tray notification when the settings folder cannot be read or written.</comment>
+  </data>
+  <data name="AppConfigCreatedText" xml:space="preserve">
+    <value>EdgeStripControl.exe.config was restored. If text looks blurry, restart EdgeStripControl.</value>
+    <comment>Tray notification at startup: EdgeStripControl.exe.config was missing and has been created; restart to fix blurry text.</comment>
+  </data>
+  <data name="AppConfigMissingText" xml:space="preserve">
+    <value>Put EdgeStripControl.exe.config in the same folder as EdgeStripControl.exe. Without it, text may look blurry.</value>
+    <comment>Tray notification at startup: EdgeStripControl.exe.config is missing and could not be created (for example, a read-only folder).</comment>
+  </data>
+  <data name="UnexpectedErrorText" xml:space="preserve">
+    <value>An unexpected error occurred. If it happens again, restart EdgeStripControl.</value>
+    <comment>Message box shown for unhandled exceptions.</comment>
+  </data>
+  <data name="TrayStatusConnected" xml:space="preserve">
+    <value>EdgeStripControl · Connected</value>
+    <comment>Tray menu status line when the device is ready.</comment>
+  </data>
+  <data name="TrayStatusConnecting" xml:space="preserve">
+    <value>EdgeStripControl · Connecting…</value>
+    <comment>Tray menu status line while the device is being opened and read.</comment>
+  </data>
+  <data name="TrayStatusError" xml:space="preserve">
+    <value>EdgeStripControl · Device error</value>
+    <comment>Tray menu status line when the device was found but cannot be used.</comment>
+  </data>
+  <data name="DiagReadAgain" xml:space="preserve">
+    <value>Read again</value>
+    <comment>Diagnostics button: read the device values again (read-only).</comment>
+  </data>
+  <data name="DiagSelfCheck" xml:space="preserve">
+    <value>Run self-check</value>
+    <comment>Diagnostics button: check the protocol encoder and safety lists without contacting the device.</comment>
+  </data>
+  <data name="DiagCopy" xml:space="preserve">
+    <value>Copy to clipboard</value>
+    <comment>Diagnostics button: copy the summary and events.</comment>
+  </data>
+  <data name="DiagLogHeader" xml:space="preserve">
+    <value>Events and packets (recorded while the Diagnostics tab is open):</value>
+    <comment>Diagnostics tab: label above the event list.</comment>
+  </data>
+  <data name="DiagState" xml:space="preserve">
+    <value>State: {0}</value>
+    <comment>{0} = device state.</comment>
+  </data>
+  <data name="DiagStateWithError" xml:space="preserve">
+    <value>{0} — {1}</value>
+    <comment>{0} = state name, {1} = error description.</comment>
+  </data>
+  <data name="DiagLastRead" xml:space="preserve">
+    <value>Last read: {0}</value>
+    <comment>{0} = time of the last successful read.</comment>
+  </data>
+  <data name="DiagFirmware" xml:space="preserve">
+    <value>Firmware: {0}</value>
+    <comment>{0} = firmware version text.</comment>
+  </data>
+  <data name="DiagSettings" xml:space="preserve">
+    <value>Display: brightness {0}, contrast {1}, backlight {2}, red {3}, green {4}, blue {5}</value>
+    <comment>Values read from the device.</comment>
+  </data>
+  <data name="DiagSettingsNone" xml:space="preserve">
+    <value>Display: {0}</value>
+    <comment>{0} = not available text.</comment>
+  </data>
+  <data name="DiagSettingsUnconfirmed" xml:space="preserve">
+    <value>  (Unconfirmed: the reading looked like a device that is not ready and could not be confirmed.)</value>
+    <comment>Shown below the display values.</comment>
+  </data>
+  <data name="DiagControl" xml:space="preserve">
+    <value>Control channel: {0} found, {1} rejected</value>
+    <comment>{0} = matching interfaces, {1} = interfaces with the right VID/PID that failed other checks.</comment>
+  </data>
+  <data name="DiagControlDetail" xml:space="preserve">
+    <value>  PID 0x{0:X4}, usage page 0x{1:X4}, usage 0x{2:X2}, input {3} bytes, output {4} bytes</value>
+    <comment>Control channel details.</comment>
+  </data>
+  <data name="DiagControlPath" xml:space="preserve">
+    <value>  Path: {0}</value>
+    <comment>{0} = device path with the unit-specific part masked.</comment>
+  </data>
+  <data name="DiagTouch" xml:space="preserve">
+    <value>Touch screens: {0} found; paired by: {1}; same container: {2}; same USB hub: {3}</value>
+    <comment>Touch screen pairing result.</comment>
+  </data>
+  <data name="DiagTouchDevice" xml:space="preserve">
+    <value>  Paired touch screen: VID 0x{0:X4}, PID 0x{1:X4}</value>
+    <comment>Paired touch screen IDs (information only).</comment>
+  </data>
+  <data name="DiagMonitors" xml:space="preserve">
+    <value>Monitors: {0} active; EDGE monitor paired by: {1}</value>
+    <comment>Monitor pairing result.</comment>
+  </data>
+  <data name="DiagMonitorLine" xml:space="preserve">
+    <value>  {0} {1}  "{2}"  EDID {3} 0x{4:X4}  {5}×{6}  same container: {7}</value>
+    <comment>{0} = * for the paired monitor, {1} = GDI name, {2} = monitor name, {3} = EDID manufacturer, {4} = EDID product code, {5}×{6} = resolution.</comment>
+  </data>
+  <data name="DiagSelfCheckResult" xml:space="preserve">
+    <value>Self-check: {0} passed, {1} failed {2}</value>
+    <comment>{2} = names of failed checks.</comment>
+  </data>
+  <data name="DiagNotAvailable" xml:space="preserve">
+    <value>n/a</value>
+    <comment>Value not available.</comment>
+  </data>
+  <data name="DiagYes" xml:space="preserve">
+    <value>yes</value>
+    <comment>Yes.</comment>
+  </data>
+  <data name="DiagNo" xml:space="preserve">
+    <value>no</value>
+    <comment>No.</comment>
+  </data>
+  <data name="StateNotFound" xml:space="preserve">
+    <value>Not found</value>
+    <comment>Device state.</comment>
+  </data>
+  <data name="StateConnecting" xml:space="preserve">
+    <value>Connecting</value>
+    <comment>Device state.</comment>
+  </data>
+  <data name="StateReady" xml:space="preserve">
+    <value>Ready</value>
+    <comment>Device state.</comment>
+  </data>
+  <data name="StateError" xml:space="preserve">
+    <value>Error</value>
+    <comment>Device state.</comment>
+  </data>
+  <data name="StateDisconnected" xml:space="preserve">
+    <value>Disconnected</value>
+    <comment>Device state.</comment>
+  </data>
+  <data name="ErrorMultipleDevices" xml:space="preserve">
+    <value>more than one XENEON EDGE found (only #1 is controlled)</value>
+    <comment>Device error.</comment>
+  </data>
+  <data name="ErrorOpenFailed" xml:space="preserve">
+    <value>the control channel could not be opened (another program may be using it)</value>
+    <comment>Device error.</comment>
+  </data>
+  <data name="ErrorNoResponse" xml:space="preserve">
+    <value>the device did not respond</value>
+    <comment>Device error.</comment>
+  </data>
+  <data name="ErrorInvalidResponse" xml:space="preserve">
+    <value>the device response was invalid</value>
+    <comment>Device error.</comment>
+  </data>
+  <data name="ErrorRequestRejected" xml:space="preserve">
+    <value>a request was blocked by the safety check</value>
+    <comment>Device error.</comment>
+  </data>
+  <data name="PairingNone" xml:space="preserve">
+    <value>not found</value>
+    <comment>Pairing method.</comment>
+  </data>
+  <data name="PairingContainerId" xml:space="preserve">
+    <value>container ID</value>
+    <comment>Pairing method.</comment>
+  </data>
+  <data name="PairingUsbHub" xml:space="preserve">
+    <value>USB hub</value>
+    <comment>Pairing method.</comment>
+  </data>
+  <data name="PairingNativeResolution" xml:space="preserve">
+    <value>native resolution (provisional)</value>
+    <comment>Pairing method.</comment>
+  </data>
+  <data name="KindPacketSent" xml:space="preserve">
+    <value>TX</value>
+    <comment>Diagnostic event: report sent.</comment>
+  </data>
+  <data name="KindPacketReceived" xml:space="preserve">
+    <value>RX</value>
+    <comment>Diagnostic event: response received.</comment>
+  </data>
+  <data name="KindPacketSkipped" xml:space="preserve">
+    <value>RX skipped</value>
+    <comment>Diagnostic event: unrelated report skipped.</comment>
+  </data>
+  <data name="KindRequestRejected" xml:space="preserve">
+    <value>Blocked request</value>
+    <comment>Diagnostic event.</comment>
+  </data>
+  <data name="KindReadTimeout" xml:space="preserve">
+    <value>Read timeout, attempt</value>
+    <comment>Diagnostic event.</comment>
+  </data>
+  <data name="KindSuspiciousReading" xml:space="preserve">
+    <value>Suspicious reading, reading again</value>
+    <comment>Diagnostic event.</comment>
+  </data>
+  <data name="KindInvalidResponse" xml:space="preserve">
+    <value>Invalid response</value>
+    <comment>Diagnostic event.</comment>
+  </data>
+  <data name="KindDiscoveryCompleted" xml:space="preserve">
+    <value>Discovery</value>
+    <comment>Diagnostic event.</comment>
+  </data>
+  <data name="KindStateChanged" xml:space="preserve">
+    <value>State</value>
+    <comment>Diagnostic event.</comment>
+  </data>
+  <data name="KindDeviceArrived" xml:space="preserve">
+    <value>Device arrived</value>
+    <comment>Diagnostic event.</comment>
+  </data>
+  <data name="KindDeviceRemoved" xml:space="preserve">
+    <value>Device removed</value>
+    <comment>Diagnostic event.</comment>
+  </data>
+  <data name="KindIoError" xml:space="preserve">
+    <value>I/O error</value>
+    <comment>Diagnostic event.</comment>
+  </data>
+  <data name="TrayOpen" xml:space="preserve">
+    <value>Open EdgeStripControl</value>
+    <comment>Tray menu item (default action, bold) that opens the main window.</comment>
+  </data>
+  <data name="DeviceName" xml:space="preserve">
+    <value>XENEON EDGE</value>
+    <comment>Device name in the main window. Not translated.</comment>
+  </data>
+  <data name="Power" xml:space="preserve">
+    <value>Power</value>
+    <comment>Label next to the screen power switch in the main window.</comment>
+  </data>
+  <data name="TabDisplay" xml:space="preserve">
+    <value>Display</value>
+    <comment>Main window tab.</comment>
+  </data>
+  <data name="TabSettings" xml:space="preserve">
+    <value>Settings</value>
+    <comment>Main window tab.</comment>
+  </data>
+  <data name="StatusUpToDate" xml:space="preserve">
+    <value>Up to date</value>
+    <comment>Status line: nothing pending.</comment>
+  </data>
+  <data name="StatusApplying" xml:space="preserve">
+    <value>Applying…</value>
+    <comment>Status line: values are being written.</comment>
+  </data>
+  <data name="StatusApplied" xml:space="preserve">
+    <value>Applied</value>
+    <comment>Status line: the last change was written and confirmed.</comment>
+  </data>
+  <data name="StatusPending" xml:space="preserve">
+    <value>Changes not applied</value>
+    <comment>Status line: changes wait for the delay or for Apply.</comment>
+  </data>
+  <data name="StatusApplyFailed" xml:space="preserve">
+    <value>Couldn't apply the change. The screen keeps its previous settings.</value>
+    <comment>Status line: the last change failed.</comment>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Apply</value>
+    <comment>Button that writes pending changes (manual apply mode).</comment>
+  </data>
+  <data name="Brightness" xml:space="preserve">
+    <value>Brightness</value>
+    <comment>Slider label.</comment>
+  </data>
+  <data name="Contrast" xml:space="preserve">
+    <value>Contrast</value>
+    <comment>Slider label.</comment>
+  </data>
+  <data name="Backlight" xml:space="preserve">
+    <value>Backlight</value>
+    <comment>Slider label.</comment>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>Color</value>
+    <comment>Title of the collapsible color card.</comment>
+  </data>
+  <data name="Red" xml:space="preserve">
+    <value>Red</value>
+    <comment>Slider label (red gain).</comment>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>Green</value>
+    <comment>Slider label (green gain).</comment>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>Blue</value>
+    <comment>Slider label (blue gain).</comment>
+  </data>
+  <data name="PanelNotFoundTitle" xml:space="preserve">
+    <value>XENEON EDGE not found</value>
+    <comment>Status page title when no device is connected.</comment>
+  </data>
+  <data name="PanelNotFoundText" xml:space="preserve">
+    <value>Connect the XENEON EDGE with USB. It's detected automatically.</value>
+    <comment>Status page text when no device is connected.</comment>
+  </data>
+  <data name="PanelConnectingTitle" xml:space="preserve">
+    <value>Connecting…</value>
+    <comment>Status page title while the device is being opened and read.</comment>
+  </data>
+  <data name="PanelErrorTitle" xml:space="preserve">
+    <value>Can't communicate with XENEON EDGE</value>
+    <comment>Status page title on a device error.</comment>
+  </data>
+  <data name="PanelErrorButton" xml:space="preserve">
+    <value>Retry</value>
+    <comment>Status page button on a device error.</comment>
+  </data>
+  <data name="MultiTitle" xml:space="preserve">
+    <value>More than one EDGE</value>
+    <comment>Title when more than one device is connected (multi-device support disabled; only #1 is controlled).</comment>
+  </data>
+  <data name="MultiText" xml:space="preserve">
+    <value>More than one XENEON EDGE is connected. This version controls only the first one (#1).</value>
+    <comment>Text when more than one device is connected; only #1 is controlled (multi-device support disabled).</comment>
+  </data>
+  <data name="DiagDevice" xml:space="preserve">
+    <value>Device: #{0}, ID {1}…, serial number reported: {2}</value>
+    <comment>Diagnostics (English only). {0} = device number, {1} = first 8 characters of the device ID hash, {2} = yes/no.</comment>
+  </data>
+  <data name="IcueBlockingText" xml:space="preserve">
+    <value>Can't access the XENEON EDGE. iCUE is running and may be using it. Close iCUE, then retry.</value>
+    <comment>Shown only when device access failed while iCUE was running.</comment>
+  </data>
+  <data name="StatusApplyFailedIcue" xml:space="preserve">
+    <value>Couldn't apply the change. iCUE is running and may be using the XENEON EDGE; close iCUE, then retry.</value>
+    <comment>Status line: a write failed while iCUE was running.</comment>
+  </data>
+  <data name="NoticeIcueTitle" xml:space="preserve">
+    <value>iCUE is running</value>
+    <comment>Title of the notification shown when device access failed while iCUE was running.</comment>
+  </data>
+  <data name="Preset" xml:space="preserve">
+    <value>Preset</value>
+    <comment>Label in front of the preset drop-down on the Display page.</comment>
+  </data>
+  <data name="PresetCustom" xml:space="preserve">
+    <value>Custom</value>
+    <comment>Preset name shown when the values match no preset.</comment>
+  </data>
+  <data name="PresetInitial" xml:space="preserve">
+    <value>My initial values</value>
+    <comment>Preset with the values read the first time the device was seen.</comment>
+  </data>
+  <data name="PresetNameDefault" xml:space="preserve">
+    <value>Factory default</value>
+    <comment>Name of the built-in preset with ID 'default' (factory defaults).</comment>
+  </data>
+  <data name="PresetNameVivid" xml:space="preserve">
+    <value>Vivid</value>
+    <comment>Name of the built-in preset with ID 'vivid'.</comment>
+  </data>
+  <data name="PresetNameCinema" xml:space="preserve">
+    <value>Cinema</value>
+    <comment>Name of the built-in preset with ID 'cinema'.</comment>
+  </data>
+  <data name="PresetNameOffice" xml:space="preserve">
+    <value>Documents</value>
+    <comment>Name of the built-in preset with ID 'office'.</comment>
+  </data>
+  <data name="PresetNameLowBlue" xml:space="preserve">
+    <value>Low blue light</value>
+    <comment>Name of the built-in preset with ID 'lowBlue'.</comment>
+  </data>
+  <data name="PresetNameEvening" xml:space="preserve">
+    <value>Evening comfort</value>
+    <comment>Name of the built-in preset with ID 'evening'.</comment>
+  </data>
+  <data name="PresetNameCool" xml:space="preserve">
+    <value>Cool and clear</value>
+    <comment>Name of the built-in preset with ID 'cool'.</comment>
+  </data>
+  <data name="PresetNameLowLight" xml:space="preserve">
+    <value>Low-light panel</value>
+    <comment>Name of the built-in preset with ID 'lowLight'.</comment>
+  </data>
+  <data name="PresetSaveTooltip" xml:space="preserve">
+    <value>Save as preset</value>
+    <comment>Tooltip and accessible name of the save icon button.</comment>
+  </data>
+  <data name="PresetMoreTooltip" xml:space="preserve">
+    <value>More</value>
+    <comment>Tooltip and accessible name of the '...' button next to the preset drop-down.</comment>
+  </data>
+  <data name="PresetRename" xml:space="preserve">
+    <value>Rename…</value>
+    <comment>Preset menu item.</comment>
+  </data>
+  <data name="PresetDelete" xml:space="preserve">
+    <value>Delete</value>
+    <comment>Preset menu item; also the title and confirm button of the delete dialog.</comment>
+  </data>
+  <data name="PresetBuiltInLocked" xml:space="preserve">
+    <value>Built-in presets can't be changed</value>
+    <comment>Disabled first line of the '...' menu while a built-in preset is selected.</comment>
+  </data>
+  <data name="PresetLimit" xml:space="preserve">
+    <value>You can save up to {0} presets. Delete one to save a new one.</value>
+    <comment>Message shown when the user preset list is full. {0} = maximum number.</comment>
+  </data>
+  <data name="SetAutoApply" xml:space="preserve">
+    <value>Apply automatically</value>
+    <comment>Settings page: apply mode switch.</comment>
+  </data>
+  <data name="SetDelay" xml:space="preserve">
+    <value>Delay</value>
+    <comment>Settings page: label of the automatic apply delay.</comment>
+  </data>
+  <data name="SetDelayValue" xml:space="preserve">
+    <value>{0} s</value>
+    <comment>Settings page: one delay choice. {0} = seconds.</comment>
+  </data>
+  <data name="SetSwipe" xml:space="preserve">
+    <value>Swipe to turn screen off</value>
+    <comment>Settings page: swipe gesture switch.</comment>
+  </data>
+  <data name="SetFingers" xml:space="preserve">
+    <value>fingers</value>
+    <comment>Settings page: unit after the number of fingers.</comment>
+  </data>
+  <data name="SetGestureWarning" xml:space="preserve">
+    <value>Windows may also use 3- and 4-finger swipes. Choose 5 fingers, or turn off "Three- and four-finger touch gestures" in Windows Settings &gt; Bluetooth &amp; devices &gt; Touch.</value>
+    <comment>Settings page: warning for gestures that Windows 11 uses too.</comment>
+  </data>
+  <data name="SetTouchMapping" xml:space="preserve">
+    <value>Touch mapping</value>
+    <comment>Settings page: label of the touch mapping row.</comment>
+  </data>
+  <data name="Adjust" xml:space="preserve">
+    <value>Adjust…</value>
+    <comment>Button that opens the Windows touch mapping tool.</comment>
+  </data>
+  <data name="SetTheme" xml:space="preserve">
+    <value>Theme</value>
+    <comment>Settings page: label of the appearance choice.</comment>
+  </data>
+  <data name="SetThemeLight" xml:space="preserve">
+    <value>Light</value>
+    <comment>Appearance choice.</comment>
+  </data>
+  <data name="SetThemeDark" xml:space="preserve">
+    <value>Dark</value>
+    <comment>Appearance choice.</comment>
+  </data>
+  <data name="SetThemeSystem" xml:space="preserve">
+    <value>System</value>
+    <comment>Appearance choice that follows Windows.</comment>
+  </data>
+  <data name="SetTextSize" xml:space="preserve">
+    <value>Text size</value>
+    <comment>Settings page: label of the text size choice.</comment>
+  </data>
+  <data name="SetTextSmall" xml:space="preserve">
+    <value>Small</value>
+    <comment>Text size choice: 9 points.</comment>
+  </data>
+  <data name="SetTextMedium" xml:space="preserve">
+    <value>Medium</value>
+    <comment>Text size choice: 10 points (default).</comment>
+  </data>
+  <data name="SetTextLarge" xml:space="preserve">
+    <value>Large</value>
+    <comment>Text size choice: 11 points.</comment>
+  </data>
+  <data name="SetLanguage" xml:space="preserve">
+    <value>Language</value>
+    <comment>Settings page: label of the language drop-down.</comment>
+  </data>
+  <data name="SetStartup" xml:space="preserve">
+    <value>Start with Windows</value>
+    <comment>Settings page: startup switch.</comment>
+  </data>
+  <data name="SetStartupDisabledHint" xml:space="preserve">
+    <value>Turned off in Windows startup apps. Turn on the switch to turn it back on.</value>
+    <comment>Settings page: shown under the startup switch when Windows turned the program off in Startup apps; turning the switch on lifts it.</comment>
+  </data>
+  <data name="PendingTitle" xml:space="preserve">
+    <value>Unapplied changes</value>
+    <comment>Title of the dialog shown when closing with unapplied changes.</comment>
+  </data>
+  <data name="PendingText" xml:space="preserve">
+    <value>Some changes haven't been applied to the screen.</value>
+    <comment>Text of the unapplied changes dialog.</comment>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Discard</value>
+    <comment>Button that drops unapplied changes.</comment>
+  </data>
+  <data name="SaveTitle" xml:space="preserve">
+    <value>Save preset</value>
+    <comment>Title of the save preset dialog and of the replace confirmation.</comment>
+  </data>
+  <data name="SaveName" xml:space="preserve">
+    <value>Name</value>
+    <comment>Label of the preset name field.</comment>
+  </data>
+  <data name="SaveNameRequired" xml:space="preserve">
+    <value>Enter a name.</value>
+    <comment>Shown when the preset name is empty.</comment>
+  </data>
+  <data name="SaveHint" xml:space="preserve">
+    <value>Save display parameters.</value>
+    <comment>Hint under the preset name field.</comment>
+  </data>
+  <data name="SaveReplace" xml:space="preserve">
+    <value>A preset named "{0}" already exists. Replace it?</value>
+    <comment>Replace confirmation. {0} = preset name.</comment>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Replace</value>
+    <comment>Confirm button of the replace confirmation.</comment>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>Rename preset</value>
+    <comment>Title of the rename dialog.</comment>
+  </data>
+  <data name="DeleteConfirm" xml:space="preserve">
+    <value>Delete the preset "{0}"?</value>
+    <comment>Delete confirmation. {0} = preset name.</comment>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+    <comment>Dialog button.</comment>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+    <comment>Dialog button.</comment>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>OK</value>
+    <comment>Dialog button that closes a message.</comment>
+  </data>
+  <data name="TrayRetry" xml:space="preserve">
+    <value>Retry connection</value>
+    <comment>Tray menu item shown only when the device has an error.</comment>
+  </data>
+  <data name="TrayScreenOff" xml:space="preserve">
+    <value>Turn screen off</value>
+    <comment>Tray menu item (screen power).</comment>
+  </data>
+  <data name="TrayPresets" xml:space="preserve">
+    <value>Presets</value>
+    <comment>Tray menu submenu with the presets.</comment>
+  </data>
+  <data name="TrayCheckUpdates" xml:space="preserve">
+    <value>Check for updates</value>
+    <comment>Tray menu item: opens the Releases page in the browser (the program never uses the network).</comment>
+  </data>
+  <data name="TrayAbout" xml:space="preserve">
+    <value>About</value>
+    <comment>Tray menu item that opens the About window.</comment>
+  </data>
+  <data name="TabDiagnostics" xml:space="preserve">
+    <value>Diagnostics</value>
+    <comment>Main window tab, shown only in diagnostics mode.</comment>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>About</value>
+    <comment>About window title.</comment>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Version {0} · MIT License</value>
+    <comment>About: version line. {0} = version.</comment>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>© 2026 ABITCRAZY LABS.</value>
+    <comment>About: copyright line. The studio name stays in English; Traditional and Simplified Chinese add the Chinese name in parentheses.</comment>
+  </data>
+  <data name="AboutNotAffiliated" xml:space="preserve">
+    <value>Not affiliated with Corsair.</value>
+    <comment>About: disclaimer after the copyright line.</comment>
+  </data>
+  <data name="AboutProjectPage" xml:space="preserve">
+    <value>Project page</value>
+    <comment>About: label above the project address.</comment>
+  </data>
+  <data name="AboutSettingsFolder" xml:space="preserve">
+    <value>Settings folder (delete it to remove all data)</value>
+    <comment>About: label above the settings folder.</comment>
+  </data>
+  <data name="CopyTooltip" xml:space="preserve">
+    <value>Copy</value>
+    <comment>Tooltip and accessible name of a copy button.</comment>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Copied</value>
+    <comment>Short confirmation after copying.</comment>
+  </data>
+  <data name="OpenTooltip" xml:space="preserve">
+    <value>Open</value>
+    <comment>Tooltip and accessible name of a button that opens the page in the browser or the folder in File Explorer.</comment>
+  </data>
+  <data name="AboutCheckUpdates" xml:space="preserve">
+    <value>Check for updates</value>
+    <comment>About: button that opens the Releases page in the browser (the program never uses the network).</comment>
+  </data>
+  <data name="NoticeStillRunning" xml:space="preserve">
+    <value>EdgeStripControl is still running in the notification area.</value>
+    <comment>Notification shown once, the first time the main window is closed.</comment>
+  </data>
+  <data name="TrayStatusScreenOff" xml:space="preserve">
+    <value>EdgeStripControl · Screen off</value>
+    <comment>Tray status: connected, screen off.</comment>
+  </data>
+  <data name="TrayStatusNoDisplay" xml:space="preserve">
+    <value>EdgeStripControl · Display not detected</value>
+    <comment>Tray status: connected, but the screen has no picture signal (no XENEON EDGE monitor is active).</comment>
+  </data>
+  <data name="TrayScreenOn" xml:space="preserve">
+    <value>Turn screen on</value>
+    <comment>Tray menu: turn the screen on.</comment>
+  </data>
+  <data name="PanelOffTitle" xml:space="preserve">
+    <value>XENEON EDGE is off</value>
+    <comment>Status page title when the screen is off.</comment>
+  </data>
+  <data name="PanelOffText" xml:space="preserve">
+    <value>Display settings can't be changed while the screen is off. Turn it on to continue.</value>
+    <comment>Status page text when the screen is off.</comment>
+  </data>
+  <data name="PanelOffButton" xml:space="preserve">
+    <value>Turn screen on</value>
+    <comment>Status page button when the screen is off.</comment>
+  </data>
+  <data name="PanelNoDisplayTitle" xml:space="preserve">
+    <value>XENEON EDGE display not detected</value>
+    <comment>Status page title when the screen has no picture signal (display cable not connected, or the display is turned off in Windows).</comment>
+  </data>
+  <data name="PanelNoDisplayText" xml:space="preserve">
+    <value>Check the following:</value>
+    <comment>Status page text when the screen has no picture signal (introduces the list PanelNoDisplayChecks).</comment>
+  </data>
+  <data name="PanelNoDisplayChecks" xml:space="preserve">
+    <value>HDMI and USB: the HDMI cable is connected at both ends.
+Single USB-C cable: use the included USB4 cable, or another USB-C cable that carries video (charge-only cables don't).
+The computer's USB-C port must support DisplayPort Alt Mode (usually marked with a DP or Thunderbolt symbol).
+Windows sends a picture to this screen: press Windows logo key + P and select Extend, and make sure the display is turned on in Settings &gt; System &gt; Display.
+If there's still no picture, unplug the display cable and plug it in again.</value>
+    <comment>Status page: numbered list of things to check when the screen has no picture signal. One item per line; the program numbers them.</comment>
+  </data>
+  <data name="PowerFailedText" xml:space="preserve">
+    <value>Couldn't change the screen power. Try again.</value>
+    <comment>Shown when turning the screen on or off failed.</comment>
+  </data>
+  <data name="PowerUnavailableText" xml:space="preserve">
+    <value>Screen power control isn't available. Check that the display cable is connected.</value>
+    <comment>Shown when screen power control (DDC/CI) is not available.</comment>
+  </data>
+  <data name="PowerUnpairedText" xml:space="preserve">
+    <value>Screen power control isn't available because the screen of #1 can't be identified.</value>
+    <comment>Shown when several XENEON EDGE screens are active and the screen of #1 cannot be identified.</comment>
+  </data>
+  <data name="DiagPower" xml:space="preserve">
+    <value>Screen power: {0} (VCP 0xD6 = {1}); monitor: {2} ({3})</value>
+    <comment>Diagnostics: power. {0} state, {1} VCP value, {2} monitor, {3} pairing method.</comment>
+  </data>
+  <data name="DiagPowerFailure" xml:space="preserve">
+    <value>Last power change failed: {0}</value>
+    <comment>Diagnostics: last power change failure.</comment>
+  </data>
+  <data name="DiagUncontrolled" xml:space="preserve">
+    <value>Other units connected (not controlled): {0}</value>
+    <comment>Diagnostics: number of connected units that are not controlled.</comment>
+  </data>
+  <data name="PowerStateUnknown" xml:space="preserve">
+    <value>unknown</value>
+    <comment>Power state.</comment>
+  </data>
+  <data name="PowerStateOn" xml:space="preserve">
+    <value>on</value>
+    <comment>Power state.</comment>
+  </data>
+  <data name="PowerStateOff" xml:space="preserve">
+    <value>off</value>
+    <comment>Power state.</comment>
+  </data>
+  <data name="PowerStateUnavailable" xml:space="preserve">
+    <value>not available</value>
+    <comment>Power state.</comment>
+  </data>
+  <data name="PowerStateNotPaired" xml:space="preserve">
+    <value>screen not identified</value>
+    <comment>Power state.</comment>
+  </data>
+  <data name="PowerStateNoDisplay" xml:space="preserve">
+    <value>no display</value>
+    <comment>Power state (Diagnostics): no XENEON EDGE monitor is active.</comment>
+  </data>
+  <data name="PairingEdidModel" xml:space="preserve">
+    <value>EDID model</value>
+    <comment>Pairing method.</comment>
+  </data>
+  <data name="PairingValueMatch" xml:space="preserve">
+    <value>VCP value match</value>
+    <comment>Pairing method.</comment>
+  </data>
+  <data name="KindDdcRead" xml:space="preserve">
+    <value>DDC read</value>
+    <comment>Diagnostic event kind.</comment>
+  </data>
+  <data name="KindDdcWrite" xml:space="preserve">
+    <value>DDC write</value>
+    <comment>Diagnostic event kind.</comment>
+  </data>
+  <data name="KindDdcFailed" xml:space="preserve">
+    <value>DDC failed</value>
+    <comment>Diagnostic event kind.</comment>
+  </data>
+  <data name="KindPowerChanged" xml:space="preserve">
+    <value>Power state</value>
+    <comment>Diagnostic event kind.</comment>
+  </data>
+  <data name="DiagGestureSetting" xml:space="preserve">
+    <value>Swipe gesture setting: on: {0}; {1} fingers; {2}</value>
+    <comment>Diagnostics: gesture setting. {0} yes/no, {1} fingers, {2} direction.</comment>
+  </data>
+  <data name="DiagWindowsGestures" xml:space="preserve">
+    <value>Windows three- and four-finger touch gestures: {0}</value>
+    <comment>Diagnostics: Windows 11 gesture switch (On, Off, or Unknown).</comment>
+  </data>
+  <data name="DiagTouchInput" xml:space="preserve">
+    <value>Touch input: {0}; EDGE touch reports: {1}; other touch screens (ignored): {2}; unreadable: {3}; last EDGE report: {4}</value>
+    <comment>Diagnostics: touch input state and counters. {4} = time of the last report.</comment>
+  </data>
+  <data name="DiagTouchLayout" xml:space="preserve">
+    <value>  Touch report layout: {0} contact slots; contact count field: {1}</value>
+    <comment>Diagnostics: report layout read from the touch screen.</comment>
+  </data>
+  <data name="DiagLastGesture" xml:space="preserve">
+    <value>Last touch sequence: {0}</value>
+    <comment>Diagnostics: last finished touch sequence (technical text).</comment>
+  </data>
+  <data name="DiagTouchPath" xml:space="preserve">
+    <value>  Touch screen path: {0}</value>
+    <comment>{0} = device path with the unit-specific part masked.</comment>
+  </data>
+  <data name="KindTouchInput" xml:space="preserve">
+    <value>Touch input</value>
+    <comment>Diagnostic event kind.</comment>
+  </data>
+  <data name="KindGesture" xml:space="preserve">
+    <value>Touch sequence</value>
+    <comment>Diagnostic event kind.</comment>
+  </data>
+  <data name="BannerTouchMapping" xml:space="preserve">
+    <value>Touch isn't mapped to the XENEON EDGE screen, so touches may land on another screen.</value>
+    <comment>Main window notice when Windows maps the XENEON EDGE touch screen to another monitor; shown with the Adjust… button.</comment>
+  </data>
+  <data name="TouchToolMissingText" xml:space="preserve">
+    <value>Couldn't find the Windows touch mapping tool. Open Control Panel &gt; Tablet PC Settings, select Setup on the Display tab, and follow the steps to tap the XENEON EDGE screen.</value>
+    <comment>Shown after Adjust… when the Windows touch mapping tool (MultiDigiMon.exe) is not available. Title: SetTouchMapping.</comment>
+  </data>
+  <data name="DiagGestureAction" xml:space="preserve">
+    <value>Last gesture action: {0}; picture rotation: {1}</value>
+    <comment>Diagnostics: what the last matching swipe did (technical text) and the rotation used.</comment>
+  </data>
+  <data name="DiagTouchMapping" xml:space="preserve">
+    <value>Touch mapping (Windows): {0}; monitor path: {1}</value>
+    <comment>Diagnostics: touch mapping check result (Unknown, NoRecord, Correct, OtherMonitor) and the masked monitor path.</comment>
+  </data>
+  <data name="DiagStartup" xml:space="preserve">
+    <value>Start with Windows: {0}</value>
+    <comment>Diagnostics: startup state (Off, On, OtherLocation, DisabledByWindows, Unknown).</comment>
+  </data>
+  <data name="DiagSystemPower" xml:space="preserve">
+    <value>Windows power events (display notifications registered: {0}; last {1}):</value>
+    <comment>Diagnostics: header of the recorded sleep, resume, and display on/off events, listed below it.</comment>
+  </data>
+  <data name="DiagWakeUp" xml:space="preserve">
+    <value>Last wake-up handling: {0}</value>
+    <comment>Diagnostics: what was read again after the computer last woke up (time, cause, device, power, touch, mapping).</comment>
+  </data>
+  <data name="KindSystemPower" xml:space="preserve">
+    <value>Windows power</value>
+    <comment>Diagnostic event kind.</comment>
+  </data>
+</root>
