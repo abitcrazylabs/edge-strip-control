@@ -101,6 +101,10 @@ Get-FileHash .\EdgeStripControl-<版本>.zip -Algorithm SHA256
 gh attestation verify .\EdgeStripControl-<版本>.zip --repo abitcrazylabs/edge-strip-control
 ```
 
+## Code signing policy
+
+代码签名政策（英文）请见 [README.md](README.md#code-signing-policy)。
+
 ## iCUE
 
 EdgeStripControl 提供基本的屏幕控制，让你无需 iCUE 也能使用 XENEON EDGE。与 iCUE 同时运行的情况尚未测试；两个程序同时控制同一台屏幕时，可能会相互影响。EdgeStripControl 无法访问屏幕时，会检查 iCUE 是否正在运行，并建议先退出 iCUE 再重试；它不会自行关闭 iCUE。
