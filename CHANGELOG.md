@@ -3,7 +3,7 @@
 All notable changes to this project are listed here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses [Semantic Versioning](https://semver.org/).
 
-## [0.9.0] - Unreleased
+## [0.9.0] - 2026-12-12
 
 Initial release (Release Candidate 1).
 

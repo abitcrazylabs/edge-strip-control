@@ -117,7 +117,7 @@ EdgeStripControl is a free, open-source project maintained in spare time. It is 
 
 | Version | Highlights |
 |---|---|
-| 0.9.0 (RC1) | First public release: screen on/off, display sliders, presets, touch gesture, tray status icons, 5 languages. |
+| 0.9.0 (RC1) | Initial release. |
 
 See [CHANGELOG.md](CHANGELOG.md) for details.
 
