@@ -50,6 +50,21 @@ jobs:
       - name: Build (warnings as errors, banned APIs, security analyzers)
         run: dotnet build EdgeStripControl.sln --configuration Release --no-restore
 
+      - name: Self-check (no hardware)
+        shell: pwsh
+        run: |
+          $exe = (Resolve-Path "src/EdgeStripControl/bin/Release/net48/EdgeStripControl.exe").Path
+          $info = [System.Diagnostics.ProcessStartInfo]::new($exe, "--self-check")
+          $info.UseShellExecute = $false
+          $info.RedirectStandardOutput = $true
+          $process = [System.Diagnostics.Process]::Start($info)
+          $reading = $process.StandardOutput.ReadToEndAsync()
+          if (-not $process.WaitForExit(60000)) { $process.Kill(); throw "Self-check timed out." }
+          $output = $reading.Result.Trim()
+          Write-Host $output
+          "``````text`n$output`n``````" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+          if ($process.ExitCode -ne 0) { throw "Self-check failed (exit code $($process.ExitCode))." }
+
       - name: Check for vulnerable packages
         shell: pwsh
         run: |

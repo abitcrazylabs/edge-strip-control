@@ -4,6 +4,7 @@ using System.Threading;
 using System.Windows.Forms;
 using EdgeStripControl.Core.Abstractions;
 using EdgeStripControl.Core.Model;
+using EdgeStripControl.Core.Protocol;
 using EdgeStripControl.Diagnostics;
 using EdgeStripControl.Platform.Ddc;
 using EdgeStripControl.Platform.Discovery;
@@ -30,14 +31,24 @@ namespace EdgeStripControl
         /// <summary>Number of version parts written to the error log, for example "0.1.0".</summary>
         private const int VersionFieldCount = 3;
 
+        /// <summary>Command-line switch that runs the built-in self-check and exits.</summary>
+        private const string SelfCheckSwitch = "--self-check";
+
         /// <summary>The error log; <see langword="null"/> until the settings folder is known.</summary>
         private static ErrorLog? _errorLog;
 
         /// <summary>Starts the application.</summary>
+        /// <param name="args">Command-line arguments; <c>--self-check</c> runs the self-check and exits.</param>
         /// <returns>The process exit code.</returns>
         [STAThread]
-        private static int Main()
+        private static int Main(string[] args)
         {
+            // Runs before the single-instance check so it also works while the tray app is running.
+            if (args.Length == 1 && string.Equals(args[0], SelfCheckSwitch, StringComparison.OrdinalIgnoreCase))
+            {
+                return RunSelfCheck();
+            }
+
             using (var mutex = new Mutex(initiallyOwned: true, SingleInstanceMutexName, out bool createdNew))
             {
                 if (!createdNew)
@@ -57,6 +68,21 @@ namespace EdgeStripControl
             }
 
             return 0;
+        }
+
+        /// <summary>Runs the built-in self-check without touching hardware, settings, or files, and writes the result to standard output.</summary>
+        /// <returns>0 when at least one check ran and none failed; otherwise 1.</returns>
+        private static int RunSelfCheck()
+        {
+            SelfCheckResult result = ProtocolSelfCheck.Run();
+            Console.Out.WriteLine(string.Format(CultureInfo.InvariantCulture, "Self-check: {0} passed, {1} failed", result.Passed, result.FailedChecks.Count));
+            foreach (string name in result.FailedChecks)
+            {
+                Console.Out.WriteLine("Failed: " + name);
+            }
+
+            Console.Out.Flush();
+            return result.Passed > 0 && result.FailedChecks.Count == 0 ? 0 : 1;
         }
 
         private static void Run()

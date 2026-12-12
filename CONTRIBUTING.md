@@ -15,14 +15,15 @@ You are free to fork the project under the [MIT License](LICENSE).
 
 ## How the project is developed
 
-- Every change goes to `main` through a pull request. The CI build and CodeQL code scanning must pass before merging.
+- Every change goes to `main` through a pull request. The CI build (including the self-check) and CodeQL code scanning must pass before merging.
 - Commits and release tags are signed.
 - The application never uses the network, adds no third-party runtime dependencies, and keeps code comments in English.
 
 ## Building and testing
 
 - Build: `dotnet build EdgeStripControl.sln --configuration Release` (requires the .NET SDK in `global.json` on Windows). The build treats warnings as errors and runs the banned-API and security analyzers.
-- Tests: each release is tested by hand on real hardware. The built-in self-check (97 checks of the protocol and rules, no hardware needed) runs from the diagnostics mode in **About**.
+- Tests: the built-in self-check covers the protocol encoding, the allow and deny lists, touch gestures, and the startup and resume rules, without using hardware. CI runs it on every pull request with `EdgeStripControl.exe --self-check` (exit code 0 means all checks passed); it can also be run from the diagnostics mode in **About**. Each release is also tested by hand on real hardware.
+- New or changed protocol, gesture, startup, or resume logic must add matching self-check cases.
 
 ## License
 
