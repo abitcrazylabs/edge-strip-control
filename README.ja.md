@@ -10,6 +10,7 @@ iCUE を使わずに Corsair XENEON EDGE ディスプレイを操作できる、
 [![Latest release](https://img.shields.io/github/v/release/abitcrazylabs/edge-strip-control?include_prereleases&sort=semver)](https://github.com/abitcrazylabs/edge-strip-control/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/abitcrazylabs/edge-strip-control/actions/workflows/ci.yml/badge.svg)](https://github.com/abitcrazylabs/edge-strip-control/actions/workflows/ci.yml)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18061/badge)](https://www.bestpractices.dev/projects/18061)
 
 - **ポータブル ソフトウェア**：インストール不要、管理者権限不要、バックグラウンド サービスなし。ファイルは 2 つだけで、合計約 800 KB です。削除するときは、フォルダーと設定を削除するだけです（下の「削除」を参照）。
 - **インターネットに一切接続しません**：テレメトリも自動更新もありません。
