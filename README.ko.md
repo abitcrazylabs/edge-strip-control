@@ -15,6 +15,17 @@ iCUE 없이 Corsair XENEON EDGE 디스플레이를 제어하는 Windows 시스�
 - **인터넷에 전혀 연결하지 않음**: 원격 분석도, 자동 업데이트도 없습니다.
 - **무료 오픈 소스**(MIT): 계정이 필요 없습니다.
 
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/main-display-dark.png">
+    <img src=".github/assets/main-display-light.png" width="400" align="top" alt="Display">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/main-settings-dark.png">
+    <img src=".github/assets/main-settings-light.png" width="400" align="top" alt="Settings">
+  </picture>
+</p>
+
 ## 호환성
 
 Corsair XENEON EDGE(14.5인치 터치 디스플레이, USB ID `1B1C:1D0D`) **전용**입니다. 다른 모니터나 Corsair의 다른 제품은 지원하지 않으며, 앱은 이를 무시합니다.

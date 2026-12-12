@@ -15,6 +15,17 @@ iCUE を使わずに Corsair XENEON EDGE ディスプレイを操作できる、
 - **インターネットに一切接続しません**：テレメトリも自動更新もありません。
 - **無料・オープンソース**（MIT）：アカウント不要です。
 
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/main-display-dark.png">
+    <img src=".github/assets/main-display-light.png" width="400" align="top" alt="Display">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/main-settings-dark.png">
+    <img src=".github/assets/main-settings-light.png" width="400" align="top" alt="Settings">
+  </picture>
+</p>
+
 ## 対応機種
 
 Corsair XENEON EDGE（14.5 インチ タッチ ディスプレイ、USB ID `1B1C:1D0D`）**専用**です。他のモニターや Corsair の他の製品には対応しておらず、アプリはそれらを無視します。

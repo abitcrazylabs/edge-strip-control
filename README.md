@@ -15,6 +15,17 @@ This is an independent community project. It is not made or endorsed by Corsair.
 - **Never connects to the internet.** No telemetry, no automatic updates.
 - **Free and open source** (MIT). No account needed.
 
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/main-display-dark.png">
+    <img src=".github/assets/main-display-light.png" width="400" align="top" alt="Display">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/main-settings-dark.png">
+    <img src=".github/assets/main-settings-light.png" width="400" align="top" alt="Settings">
+  </picture>
+</p>
+
 ## Compatibility
 
 Works **only** with the Corsair XENEON EDGE (14.5" touch display, USB ID `1B1C:1D0D`). Other monitors and other Corsair products are not supported; the app ignores them.
