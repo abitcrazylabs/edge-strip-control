@@ -10,6 +10,7 @@
 [![Latest release](https://img.shields.io/github/v/release/abitcrazylabs/edge-strip-control?include_prereleases&sort=semver)](https://github.com/abitcrazylabs/edge-strip-control/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/abitcrazylabs/edge-strip-control/actions/workflows/ci.yml/badge.svg)](https://github.com/abitcrazylabs/edge-strip-control/actions/workflows/ci.yml)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18061/badge)](https://www.bestpractices.dev/projects/18061)
 
 - **绿色软件**：免安装、无需管理员权限、没有后台服务。只有两个文件，合计约 800 KB；如需移除，删除程序文件夹和设置即可（见下方“移除”）。
 - **完全不联网**：没有遥测，也不会自动更新。

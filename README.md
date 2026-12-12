@@ -10,6 +10,7 @@ This is an independent community project. It is not made or endorsed by Corsair.
 [![Latest release](https://img.shields.io/github/v/release/abitcrazylabs/edge-strip-control?include_prereleases&sort=semver)](https://github.com/abitcrazylabs/edge-strip-control/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/abitcrazylabs/edge-strip-control/actions/workflows/ci.yml/badge.svg)](https://github.com/abitcrazylabs/edge-strip-control/actions/workflows/ci.yml)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18061/badge)](https://www.bestpractices.dev/projects/18061)
 
 - **Portable (green) software.** No installer, no administrator rights, no background service. Just two files, about 800 KB in total. To remove it, delete the folder and its settings (see [Remove](#download-and-run)).
 - **Never connects to the internet.** No telemetry, no automatic updates.

@@ -10,6 +10,7 @@ iCUE 없이 Corsair XENEON EDGE 디스플레이를 제어하는 Windows 시스�
 [![Latest release](https://img.shields.io/github/v/release/abitcrazylabs/edge-strip-control?include_prereleases&sort=semver)](https://github.com/abitcrazylabs/edge-strip-control/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/abitcrazylabs/edge-strip-control/actions/workflows/ci.yml/badge.svg)](https://github.com/abitcrazylabs/edge-strip-control/actions/workflows/ci.yml)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18061/badge)](https://www.bestpractices.dev/projects/18061)
 
 - **포터블 소프트웨어**: 설치, 관리자 권한, 백그라운드 서비스가 필요 없습니다. 파일은 두 개뿐이며 합쳐서 약 800 KB입니다. 제거하려면 폴더와 설정을 삭제하면 됩니다(아래 "제거" 참조).
 - **인터넷에 전혀 연결하지 않음**: 원격 분석도, 자동 업데이트도 없습니다.
