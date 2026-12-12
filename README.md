@@ -135,6 +135,7 @@ EdgeStripControl is a free, open-source project maintained in spare time. It is 
 - Bug reports are welcome through [Issues](https://github.com/abitcrazylabs/edge-strip-control/issues). Fixes are made on a best-effort basis, with no guaranteed response time.
 - Feature requests may be considered, but there is no commitment to implement them.
 - No official or personal support is provided. Corsair does not support this app; please do not contact Corsair about it.
+- Pull requests from outside contributors are not accepted. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Release history
 
