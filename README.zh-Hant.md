@@ -15,6 +15,17 @@
 - **完全不連網**：沒有遙測，也不會自動更新。
 - **免費、開放原始碼**（MIT）：不需要帳號。
 
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/main-display-dark.png">
+    <img src=".github/assets/main-display-light.png" width="400" align="top" alt="Display">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/main-settings-dark.png">
+    <img src=".github/assets/main-settings-light.png" width="400" align="top" alt="Settings">
+  </picture>
+</p>
+
 ## 相容性
 
 **只支援** Corsair XENEON EDGE（14.5 吋觸控螢幕，USB ID `1B1C:1D0D`）。不支援其他螢幕或 Corsair 的其他產品，程式會略過它們。

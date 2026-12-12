@@ -15,6 +15,17 @@
 - **完全不联网**：没有遥测，也不会自动更新。
 - **免费、开源**（MIT）：无需账号。
 
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/main-display-dark.png">
+    <img src=".github/assets/main-display-light.png" width="400" align="top" alt="Display">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/main-settings-dark.png">
+    <img src=".github/assets/main-settings-light.png" width="400" align="top" alt="Settings">
+  </picture>
+</p>
+
 ## 兼容性
 
 **仅支持** Corsair XENEON EDGE（14.5 英寸触摸屏，USB ID `1B1C:1D0D`）。不支持其他显示器或 Corsair 的其他产品，程序会忽略它们。
