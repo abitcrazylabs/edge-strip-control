@@ -101,6 +101,18 @@ Check the build provenance (proof that the zip was built by this repository's wo
 gh attestation verify .\EdgeStripControl-<version>.zip --repo abitcrazylabs/edge-strip-control
 ```
 
+## Code signing policy
+
+From version 1.0.0, Windows releases will be signed through the SignPath Foundation open-source program (application in progress). Release candidates are not signed.
+Once approved, signed releases use free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+- Committers and reviewers: [ABITCRAZY LABS (@abitcrazylabs)](https://github.com/abitcrazylabs)
+- Approvers: [ABITCRAZY LABS (@abitcrazylabs)](https://github.com/abitcrazylabs)
+
+Every signed release is built by GitHub Actions from this repository and approved by hand before signing.
+
+**Privacy policy:** This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+
 ## iCUE
 
 EdgeStripControl covers basic display control, so you can use the XENEON EDGE without iCUE. Running it together with iCUE has not been tested. Two programs controlling the same display at the same time might interfere with each other. If EdgeStripControl can't access the display, it checks whether iCUE is running and suggests closing iCUE and retrying. It never closes iCUE itself.
