@@ -228,6 +228,30 @@ namespace EdgeStripControl.UI.Resources
         /// <summary>Gets the text "Backlight".</summary>
         public static string Backlight => StringTable.Get(nameof(Backlight));
 
+        /// <summary>Gets the text "Color temp.".</summary>
+        public static string ColorTemperature => StringTable.Get(nameof(ColorTemperature));
+
+        /// <summary>Gets the text "About {0}K".</summary>
+        public static string TemperatureAbout => StringTable.Get(nameof(TemperatureAbout));
+
+        /// <summary>Gets the text "Custom color".</summary>
+        public static string TemperatureCustom => StringTable.Get(nameof(TemperatureCustom));
+
+        /// <summary>Gets the text "Warm white".</summary>
+        public static string TemperatureWarm => StringTable.Get(nameof(TemperatureWarm));
+
+        /// <summary>Gets the text "Neutral white".</summary>
+        public static string TemperatureNeutral => StringTable.Get(nameof(TemperatureNeutral));
+
+        /// <summary>Gets the text "Print (D50)".</summary>
+        public static string TemperaturePrint => StringTable.Get(nameof(TemperaturePrint));
+
+        /// <summary>Gets the text "Standard (D65)".</summary>
+        public static string TemperatureScreen => StringTable.Get(nameof(TemperatureScreen));
+
+        /// <summary>Gets the text "Cool white".</summary>
+        public static string TemperatureCool => StringTable.Get(nameof(TemperatureCool));
+
         /// <summary>Gets the text "Color".</summary>
         public static string Color => StringTable.Get(nameof(Color));
 

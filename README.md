@@ -34,7 +34,9 @@ Works **only** with the Corsair XENEON EDGE (14.5" touch display, USB ID `1B1C:1
 ## Features
 
 - **Screen on/off** from the tray menu or the main window.
+- **Windows stay visible:** while the XENEON EDGE is off, the app's own windows move to another screen instead of staying on it.
 - **Brightness, contrast, backlight, and RGB color** with sliders.
+- **Color temperature** slider from 2700K to 10000K with marked reference points; red, green, and blue follow automatically. The values are approximate.
 - **Presets:** 8 built-in presets, up to 20 of your own, and "My initial values" (the values read from the display when it connects).
 - **Touch gesture to turn the screen off** (optional). Default: five-finger swipe down on the XENEON EDGE. You can choose 3–5 fingers and the direction. Only the touch screen of the XENEON EDGE is used, and only the unit you touch is turned off.
 - **Touch mapping check:** tells you when the XENEON EDGE touch input is mapped to another monitor, and opens the Windows touch calibration tool in one click.
@@ -44,8 +46,6 @@ Works **only** with the Corsair XENEON EDGE (14.5" touch display, USB ID `1B1C:1
 - **Sleep and hibernate aware:** after the PC wakes up, the app reconnects and reads the current values. It never changes your display settings on its own.
 - **Light, dark, or system theme**; small, medium, or large text; per-monitor DPI.
 - **5 languages:** English, 繁體中文, 简体中文, 日本語, 한국어. Corrections to the translations are welcome. Please open an issue.
-
-<!-- Screenshots will be added before the first release. -->
 
 ## Download and run
 
@@ -59,7 +59,7 @@ Works **only** with the Corsair XENEON EDGE (14.5" touch display, USB ID `1B1C:1
    - `EdgeStripControl.exe.config` (needed for sharp text on high-DPI monitors; if it is missing, the app recreates it)
 4. Run `EdgeStripControl.exe`. The app appears in the system tray. Left-click the icon to open the main window; right-click for the menu.
 
-**Windows SmartScreen:** release candidates are not code signed yet, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**. Code signing is planned for version 1.0.0.
+**Windows SmartScreen:** Windows may show "Windows protected your PC" for a new download until it has been used by enough people. Click **More info**, then **Run anyway**.
 
 **Update:** use **Check for updates** in the tray menu or About. It only opens the Releases page in your browser. Download the new zip and replace both files.
 
@@ -102,18 +102,6 @@ Check the build provenance (proof that the zip was built by this repository's wo
 gh attestation verify .\EdgeStripControl-<version>.zip --repo abitcrazylabs/edge-strip-control
 ```
 
-## Code signing policy
-
-From version 1.0.0, Windows releases will be signed through the SignPath Foundation open-source program (application in progress). Release candidates are not signed.
-Once approved, signed releases use free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
-
-- Committers and reviewers: [ABITCRAZY LABS (@abitcrazylabs)](https://github.com/abitcrazylabs)
-- Approvers: [ABITCRAZY LABS (@abitcrazylabs)](https://github.com/abitcrazylabs)
-
-Every signed release is built by GitHub Actions from this repository and approved by hand before signing.
-
-**Privacy policy:** This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
-
 ## iCUE
 
 EdgeStripControl covers basic display control, so you can use the XENEON EDGE without iCUE. Running it together with iCUE has not been tested. Two programs controlling the same display at the same time might interfere with each other. If EdgeStripControl can't access the display, it checks whether iCUE is running and suggests closing iCUE and retrying. It never closes iCUE itself.
@@ -142,6 +130,7 @@ EdgeStripControl is a free, open-source project maintained in spare time. It is 
 
 | Version | Highlights |
 |---|---|
+| 1.0.0 | First stable release: color temperature slider; the app's windows stay on a visible screen while the XENEON EDGE is off. |
 | 0.9.0 (RC1) | Initial release. |
 
 See [CHANGELOG.md](CHANGELOG.md) for details.

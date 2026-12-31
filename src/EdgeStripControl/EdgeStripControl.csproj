@@ -17,7 +17,7 @@
 
   <!-- Product information -->
   <PropertyGroup>
-    <Version>0.9.0</Version>
+    <Version>1.0.0</Version>
     <Product>EdgeStripControl</Product>
     <Company>ABITCRAZY LABS</Company>
     <Authors>ABITCRAZY LABS</Authors>

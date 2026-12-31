@@ -32,6 +32,7 @@ namespace EdgeStripControl.UI
         private const int TabSettings = 1;
         private const int TabDiagnostics = 2;
         private const int IconPixels = 32;
+        private const int TemperatureTipMs = 5000;
 
         private readonly DeviceManager _devices;
         private readonly PowerService _power;
@@ -53,6 +54,8 @@ namespace EdgeStripControl.UI
         private readonly CardPanel _colorCard;
         private readonly ExpanderRow _colorHeader;
         private readonly SliderRow[] _sliders;
+        private readonly SliderRow _temperature;
+        private readonly ToolTip _temperatureTip;
         private readonly PresetBar _presetBar;
         private readonly StatusPanel _statusPanel;
         private readonly SettingsPage _settingsPage;
@@ -60,6 +63,10 @@ namespace EdgeStripControl.UI
         private readonly StatusLine _statusLine;
 
         private bool _positioned;
+        private bool _moving;
+
+        // The temperature the user chose last; several temperatures can have the same gains.
+        private int _chosenKelvin;
         private bool _inWindowLayout;
 
         // The width the rows need (pixels), measured again only after the texts, the font, or the DPI changed;
@@ -126,8 +133,16 @@ namespace EdgeStripControl.UI
                 CreateSlider(DisplaySetting.Blue, UiTheme.Current.BlueFill),
             };
 
+            _temperatureTip = new ToolTip { UseAnimation = false, UseFading = false };
+            _temperature = new SliderRow { ValueScale = new TemperatureScale(), FillColor = UiTheme.Current.TemperatureFill };
+            _temperature.UserValueChanged += OnTemperatureChanged;
+            _temperature.MouseEnter += (sender, e) => ShowTemperatureTip();
+            _temperature.MouseLeave += (sender, e) => HideTemperatureTip();
+            _temperature.MouseUp += OnTemperatureMouseUp;
+            _temperature.LostFocus += (sender, e) => HideTemperatureTip();
+
             var pictureCard = new CardPanel();
-            pictureCard.Controls.AddRange(new Control[] { _sliders[0], _sliders[1], _sliders[2] });
+            pictureCard.Controls.AddRange(new Control[] { _sliders[0], _sliders[1], _sliders[2], _temperature });
 
             _colorHeader = new ExpanderRow();
             _colorHeader.UserToggled += (sender, e) => UpdateColorCard();
@@ -330,6 +345,7 @@ namespace EdgeStripControl.UI
             if (disposing)
             {
                 _toolTip.Dispose();
+                _temperatureTip.Dispose();
                 _icon.Dispose();
                 _font.Dispose();
                 foreach (Font retired in _retiredFonts)
@@ -385,6 +401,33 @@ namespace EdgeStripControl.UI
             ApplyUiFont();
             LayoutRefresh.All(_root);
             LayoutWindow();
+        }
+
+        /// <inheritdoc />
+        protected override void OnResizeBegin(EventArgs e)
+        {
+            base.OnResizeBegin(e);
+            _moving = true;
+        }
+
+        /// <inheritdoc />
+        protected override void OnResizeEnd(EventArgs e)
+        {
+            base.OnResizeEnd(e);
+            _moving = false;
+            LeaveOffScreen();
+        }
+
+        /// <inheritdoc />
+        protected override void OnLocationChanged(EventArgs e)
+        {
+            base.OnLocationChanged(e);
+
+            // Moved without dragging, for example with Win+Shift+arrow; wait until Windows has finished the move.
+            if (!_moving && _positioned && OffScreenGuard.FindTarget(this) is not null)
+            {
+                BeginInvoke(new Action(LeaveOffScreen));
+            }
         }
 
         private void ApplyUiFont()
@@ -451,6 +494,7 @@ namespace EdgeStripControl.UI
             _sliders[3].Label = Strings.Red;
             _sliders[4].Label = Strings.Green;
             _sliders[5].Label = Strings.Blue;
+            _temperature.Label = Strings.ColorTemperature;
             _colorHeader.Title = Strings.Color;
             _touchNotice.Text = Strings.BannerTouchMapping;
             _touchNotice.ActionButton!.Text = Strings.Adjust;
@@ -554,6 +598,7 @@ namespace EdgeStripControl.UI
                 }
             }
 
+            UpdateTemperature(values, adjustable);
             _colorHeader.Summary = values is null
                 ? string.Empty
                 : string.Format(CultureInfo.CurrentCulture, "{0} · {1} · {2}", values.Red, values.Green, values.Blue);
@@ -562,6 +607,83 @@ namespace EdgeStripControl.UI
             UpdateStatusLine(adjustable, power);
             _root.PerformLayout();
             LayoutWindow();
+        }
+
+        private void UpdateTemperature(DisplaySettings? values, bool adjustable)
+        {
+            _temperature.Enabled = adjustable;
+            if (values is null)
+            {
+                return;
+            }
+
+            bool known = true;
+            int kelvin = _chosenKelvin;
+            if (kelvin == 0 || !ColorTemperature.Apply(values, kelvin).Equals(values))
+            {
+                known = ColorTemperature.TryEstimate(values, out kelvin);
+                _chosenKelvin = 0;
+            }
+
+            _temperature.HasValue = known;
+            if (!_temperature.IsDragging)
+            {
+                _temperature.Value = TemperatureScale.ToStep(kelvin);
+            }
+
+            _temperature.Description = known ? DescribeTemperature(kelvin) : Strings.TemperatureCustom;
+        }
+
+        private static string DescribeTemperature(int kelvin)
+        {
+            string text = string.Format(CultureInfo.CurrentCulture, Strings.TemperatureAbout, kelvin);
+            string? name = kelvin switch
+            {
+                2700 => Strings.TemperatureWarm,
+                4000 => Strings.TemperatureNeutral,
+                5000 => Strings.TemperaturePrint,
+                6500 => Strings.TemperatureScreen,
+                10000 => Strings.TemperatureCool,
+                _ => null,
+            };
+            return name is null ? text : text + " · " + name;
+        }
+
+        private void OnTemperatureChanged(object? sender, EventArgs e)
+        {
+            DisplaySettings? values = _scheduler.ShownValues;
+            if (values is not null)
+            {
+                _chosenKelvin = TemperatureScale.ToKelvin(_temperature.Value);
+                _scheduler.SetAll(ColorTemperature.Apply(values, _chosenKelvin));
+                ShowTemperatureTip();
+            }
+        }
+
+        private void OnTemperatureMouseUp(object? sender, MouseEventArgs e)
+        {
+            if (!_temperature.ClientRectangle.Contains(e.Location))
+            {
+                _temperatureTip.Hide(_temperature);
+            }
+        }
+
+        private void ShowTemperatureTip()
+        {
+            if (_temperature.Enabled && _temperature.Description.Length > 0)
+            {
+                // Centered above the thumb, so it does not cover the slider.
+                int width = TextRenderer.MeasureText(_temperature.Description, SystemFonts.StatusFont).Width;
+                _temperatureTip.Show(_temperature.Description, _temperature, _temperature.ThumbCenter - (width / 2), -_temperature.Height, TemperatureTipMs);
+            }
+        }
+
+        private void HideTemperatureTip()
+        {
+            if (!_temperature.IsDragging)
+            {
+                _temperatureTip.Hide(_temperature);
+            }
         }
 
         private string NoticeText(bool ready, PowerState powerState)
@@ -740,10 +862,21 @@ namespace EdgeStripControl.UI
                 column = Math.Max(column, slider.MeasureLabel());
             }
 
+            column = Math.Max(column, _temperature.MeasureLabel());
+
             _colorHeader.TitleColumnWidth = column;
             foreach (SliderRow slider in _sliders)
             {
                 slider.LabelColumnWidth = column;
+            }
+
+            _temperature.LabelColumnWidth = column;
+
+            // So do the values: the temperature is the longest.
+            int values = _temperature.MeasureValue();
+            foreach (SliderRow slider in _sliders)
+            {
+                slider.SharedValueColumnWidth = values;
             }
         }
 
@@ -751,38 +884,30 @@ namespace EdgeStripControl.UI
         {
             // The notification area is on the primary screen's taskbar; open at its lower-right corner, unless that
             // screen is a XENEON EDGE that is off.
-            DevicePower? power = _power.Current;
-            string? offScreen = power is not null && power.State == PowerState.Off ? power.MonitorName : null;
-            PlaceOn(PickScreen(offScreen) ?? Screen.PrimaryScreen);
+            PlaceOn(OffScreenGuard.VisibleScreen());
         }
 
         private void PlaceOn(Screen screen)
         {
             Rectangle area = screen.WorkingArea;
             int margin = LogicalToDeviceUnits(ScreenMargin);
-            Location = new Point(area.Right - Width - margin, area.Bottom - Height - margin);
+            Location = new Point(
+                Math.Max(area.Left, area.Right - Width - margin),
+                Math.Max(area.Top, area.Bottom - Height - margin));
             _positioned = true;
         }
 
         /// <summary>
-        /// When the screen the window is on was turned off (by any means, as read back from the hardware), moves the
-        /// window to the screen with the notification area, or to another visible screen if that is the one that was
-        /// turned off, and brings it to the front.
+        /// Moves the window to a visible screen if its top edge is on a XENEON EDGE that is turned off.
         /// </summary>
-        private void MoveOffScreen(string monitorName)
+        private void LeaveOffScreen()
         {
-            if (!_positioned || IsDisposed)
+            if (!_positioned || _moving || IsDisposed)
             {
                 return;
             }
 
-            var center = new Point(Left + (Width / 2), Top + (Height / 2));
-            if (!IsScreen(Screen.FromPoint(center), monitorName))
-            {
-                return;
-            }
-
-            Screen? target = PickScreen(monitorName);
+            Screen? target = OffScreenGuard.FindTarget(this);
             if (target is not null)
             {
                 PlaceOn(target);
@@ -798,31 +923,6 @@ namespace EdgeStripControl.UI
                 }));
                 Activate();
             }
-        }
-
-        private static Screen? PickScreen(string? avoid)
-        {
-            Screen primary = Screen.PrimaryScreen;
-            if (avoid is null || !IsScreen(primary, avoid))
-            {
-                return primary;
-            }
-
-            foreach (Screen screen in Screen.AllScreens)
-            {
-                if (!IsScreen(screen, avoid))
-                {
-                    return screen;
-                }
-            }
-
-            return null;
-        }
-
-        private static bool IsScreen(Screen screen, string monitorName)
-        {
-            // Both are GDI device names, for example \\.\DISPLAY2.
-            return string.Equals(screen.DeviceName, monitorName, StringComparison.OrdinalIgnoreCase);
         }
 
         private void OnSliderChanged(object? sender, EventArgs e)
@@ -885,11 +985,7 @@ namespace EdgeStripControl.UI
             }
 
             UpdateView();
-            DevicePower? power = _power.Current;
-            if (power is not null && power.State == PowerState.Off && power.MonitorName is string monitorName)
-            {
-                MoveOffScreen(monitorName);
-            }
+            LeaveOffScreen();
         }
 
         private async void OnApplyClick(object? sender, EventArgs e)

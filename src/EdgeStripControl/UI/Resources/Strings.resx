@@ -337,6 +337,38 @@
     <value>Backlight</value>
     <comment>Slider label.</comment>
   </data>
+  <data name="ColorTemperature" xml:space="preserve">
+    <value>Color temp.</value>
+    <comment>Slider label (short): color temperature.</comment>
+  </data>
+  <data name="TemperatureAbout" xml:space="preserve">
+    <value>About {0}K</value>
+    <comment>Tooltip of the color temperature slider. {0}: the temperature in kelvins.</comment>
+  </data>
+  <data name="TemperatureCustom" xml:space="preserve">
+    <value>Custom color</value>
+    <comment>Tooltip when the red, green, and blue values match no color temperature.</comment>
+  </data>
+  <data name="TemperatureWarm" xml:space="preserve">
+    <value>Warm white</value>
+    <comment>Name of 2700K, shown after the temperature.</comment>
+  </data>
+  <data name="TemperatureNeutral" xml:space="preserve">
+    <value>Neutral white</value>
+    <comment>Name of 4000K, shown after the temperature.</comment>
+  </data>
+  <data name="TemperaturePrint" xml:space="preserve">
+    <value>Print (D50)</value>
+    <comment>Name of 5000K, shown after the temperature.</comment>
+  </data>
+  <data name="TemperatureScreen" xml:space="preserve">
+    <value>Standard (D65)</value>
+    <comment>Name of 6500K, shown after the temperature.</comment>
+  </data>
+  <data name="TemperatureCool" xml:space="preserve">
+    <value>Cool white</value>
+    <comment>Name of 10000K, shown after the temperature.</comment>
+  </data>
   <data name="Color" xml:space="preserve">
     <value>Color</value>
     <comment>Title of the collapsible color card.</comment>

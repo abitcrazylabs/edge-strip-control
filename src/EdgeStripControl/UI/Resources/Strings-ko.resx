@@ -116,6 +116,30 @@
   <data name="Backlight" xml:space="preserve">
     <value>백라이트</value>
   </data>
+  <data name="ColorTemperature" xml:space="preserve">
+    <value>색온도</value>
+  </data>
+  <data name="TemperatureAbout" xml:space="preserve">
+    <value>약 {0}K</value>
+  </data>
+  <data name="TemperatureCustom" xml:space="preserve">
+    <value>사용자 지정 색상</value>
+  </data>
+  <data name="TemperatureWarm" xml:space="preserve">
+    <value>전구색</value>
+  </data>
+  <data name="TemperatureNeutral" xml:space="preserve">
+    <value>중성 백색</value>
+  </data>
+  <data name="TemperaturePrint" xml:space="preserve">
+    <value>인쇄 표준(D50)</value>
+  </data>
+  <data name="TemperatureScreen" xml:space="preserve">
+    <value>화면 표준(D65)</value>
+  </data>
+  <data name="TemperatureCool" xml:space="preserve">
+    <value>차가운 백색</value>
+  </data>
   <data name="Color" xml:space="preserve">
     <value>색상</value>
   </data>
