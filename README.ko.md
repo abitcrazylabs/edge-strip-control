@@ -34,7 +34,9 @@ Corsair XENEON EDGE(14.5인치 터치 디스플레이, USB ID `1B1C:1D0D`) **전
 ## 기능
 
 - **화면 켜기/끄기**: 트레이 메뉴나 기본 창에서 조작합니다.
+- **창을 보이는 위치에 유지**: XENEON EDGE가 꺼져 있는 동안 이 앱의 창은 자동으로 다른 화면으로 이동합니다.
 - **밝기, 대비, 백라이트, RGB 색상** 슬라이더.
+- **색온도** 슬라이더: 2700K–10000K, 자주 쓰는 색온도 눈금 제공. 빨강, 초록, 파랑이 자동으로 조정됩니다. 색온도는 근삿값입니다.
 - **프리셋**: 기본 제공 프리셋 8개, 사용자 프리셋 최대 20개, "연결 시 값"(디스플레이가 연결될 때 읽은 값).
 - **터치 제스처로 화면 끄기**(끌 수 있음): 기본값은 XENEON EDGE에서 다섯 손가락으로 아래로 쓸기입니다. 손가락 수(3–5개)와 방향을 선택할 수 있습니다. XENEON EDGE의 터치스크린만 사용하며, 터치한 한 대만 끕니다.
 - **터치 매핑 확인**: XENEON EDGE의 터치 입력이 다른 모니터에 매핑되어 있으면 알려 주고, Windows 터치 매핑 도구를 한 번에 열 수 있습니다.
@@ -44,8 +46,6 @@ Corsair XENEON EDGE(14.5인치 터치 디스플레이, USB ID `1B1C:1D0D`) **전
 - **절전 및 최대 절전 모드 지원**: PC가 깨어나면 다시 연결하여 현재 값을 읽습니다. 디스플레이 설정을 임의로 바꾸지 않습니다.
 - **라이트, 다크 또는 시스템 테마**; 글자 크기 작게/보통/크게; 모니터별 DPI 지원.
 - **5개 언어**: English, 繁體中文, 简体中文, 日本語, 한국어. 번역 수정은 Issue로 알려 주세요.
-
-<!-- Screenshots will be added before the first release. -->
 
 ## 다운로드 및 실행
 
@@ -59,7 +59,7 @@ Corsair XENEON EDGE(14.5인치 터치 디스플레이, USB ID `1B1C:1D0D`) **전
    - `EdgeStripControl.exe.config`(고DPI 모니터에서 글자를 선명하게 표시하는 데 필요합니다. 없으면 앱이 자동으로 다시 만듭니다)
 4. `EdgeStripControl.exe`를 실행하면 시스템 트레이에 나타납니다. 아이콘을 왼쪽 클릭하면 기본 창이, 오른쪽 클릭하면 메뉴가 열립니다.
 
-**Windows SmartScreen**: RC(릴리스 후보) 버전은 아직 코드 서명이 되어 있지 않아 "Windows의 PC 보호" 메시지가 나타날 수 있습니다. "추가 정보"를 클릭한 다음 "실행"을 클릭하세요. 코드 서명은 1.0.0 버전부터 적용할 예정입니다.
+**Windows SmartScreen**: 새로 공개된 파일은 충분히 사용되기 전까지 "Windows의 PC 보호" 메시지가 나타날 수 있습니다. "추가 정보"를 클릭한 다음 "실행"을 클릭하세요.
 
 **업데이트**: 트레이 메뉴나 "정보"에서 "업데이트 확인"을 사용합니다. 브라우저에서 Releases 페이지를 여는 것뿐입니다. 새 zip을 다운로드하여 두 파일을 교체하세요.
 
@@ -101,10 +101,6 @@ Get-FileHash .\EdgeStripControl-<버전>.zip -Algorithm SHA256
 ```powershell
 gh attestation verify .\EdgeStripControl-<버전>.zip --repo abitcrazylabs/edge-strip-control
 ```
-
-## Code signing policy
-
-코드 서명 정책(영어)은 [README.md](README.md#code-signing-policy)를 참조하세요.
 
 ## iCUE
 

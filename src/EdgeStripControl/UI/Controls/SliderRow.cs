@@ -24,6 +24,10 @@ namespace EdgeStripControl.UI.Controls
         private bool _dragging;
         private int _labelColumn;
         private int _valueColumn;
+        private int _sharedValueColumn;
+        private ISliderScale? _scale;
+        private bool _hasValue = true;
+        private string _description = string.Empty;
 
         /// <summary>Initializes a new instance of the <see cref="SliderRow"/> class.</summary>
         public SliderRow()
@@ -77,6 +81,68 @@ namespace EdgeStripControl.UI.Controls
             }
         }
 
+        /// <summary>
+        /// Gets or sets the scale, or <see langword="null"/> for evenly spaced plain numbers.
+        /// </summary>
+        public ISliderScale? ValueScale
+        {
+            get => _scale;
+            set
+            {
+                _scale = value;
+                if (value is not null)
+                {
+                    Maximum = value.Maximum;
+                }
+
+                Invalidate();
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the value applies; otherwise "–" is shown and the thumb marks the
+        /// closest value.
+        /// </summary>
+        public bool HasValue
+        {
+            get => _hasValue;
+            set
+            {
+                if (value != _hasValue)
+                {
+                    _hasValue = value;
+                    Invalidate();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the text reported to screen readers instead of the number (empty for the number).
+        /// </summary>
+        public string Description
+        {
+            get => _description;
+            set
+            {
+                string text = value ?? string.Empty;
+                if (!string.Equals(text, _description, StringComparison.Ordinal))
+                {
+                    _description = text;
+                    AccessibilityNotifyClients(AccessibleEvents.ValueChange, -1);
+                }
+            }
+        }
+
+        /// <summary>Gets the horizontal center of the thumb in pixels.</summary>
+        public int ThumbCenter
+        {
+            get
+            {
+                GetTrack(out float left, out float right, out _);
+                return (int)Math.Round(left + ((right - left) * PositionOf(_value)));
+            }
+        }
+
         /// <summary>Gets or sets the fill color, or <see cref="Color.Empty"/> for the accent color.</summary>
         public Color FillColor { get; set; } = Color.Empty;
 
@@ -107,11 +173,35 @@ namespace EdgeStripControl.UI.Controls
             return MeasurePaddedLine(_label, Font);
         }
 
+        /// <summary>Measures the width the longest value needs, in pixels.</summary>
+        /// <returns>The width.</returns>
+        public int MeasureValue()
+        {
+            return MeasureValueColumn();
+        }
+
+        /// <summary>
+        /// Gets or sets the width of the value column shared with other sliders, in pixels (0 for its own width).
+        /// </summary>
+        public int SharedValueColumnWidth
+        {
+            get => _sharedValueColumn;
+            set
+            {
+                int width = Math.Max(0, value);
+                if (width != _sharedValueColumn)
+                {
+                    _sharedValueColumn = width;
+                    Invalidate();
+                }
+            }
+        }
+
         /// <inheritdoc />
         public int MinimumContentWidth()
         {
             _valueColumn = MeasureValueColumn();
-            return LabelColumnWidth + _valueColumn + Px((Gap * 2) + MinimumTrack);
+            return LabelColumnWidth + ValueColumnWidth() + Px((Gap * 2) + MinimumTrack);
         }
 
         /// <inheritdoc />
@@ -246,14 +336,14 @@ namespace EdgeStripControl.UI.Controls
             int valueColumn = ValueColumnWidth();
             var valueRect = new Rectangle(Width - valueColumn, 0, valueColumn, height);
             Color valueColor = Enabled ? p.Text : ThemePalette.Blend(p.Text, surface, 0.5f);
-            TextRenderer.DrawText(g, _value.ToString(CultureInfo.CurrentCulture), Font, valueRect, valueColor, surface, TextFormatFlags.Right | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix);
+            TextRenderer.DrawText(g, _hasValue ? FormatValue(_value) : "–", Font, valueRect, valueColor, surface, TextFormatFlags.Right | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix);
 
             g.SmoothingMode = SmoothingMode.AntiAlias;
             GetTrack(out float left, out float right, out float centerY);
             float trackHeight = PxF(TrackHeight);
             float thumb = PxF(ThumbSize);
             float radius = thumb / 2f;
-            float thumbX = left + ((right - left) * _value / _maximum);
+            float thumbX = left + ((right - left) * PositionOf(_value));
 
             Color track = Enabled ? p.Track : ThemePalette.Blend(p.Track, surface, 0.6f);
             Color fill = FillColor.IsEmpty ? p.Accent : FillColor;
@@ -267,12 +357,40 @@ namespace EdgeStripControl.UI.Controls
             var fillRect = new RectangleF(trackRect.Left, trackRect.Top, (thumbX - trackRect.Left) + 0.5f, trackHeight);
             Drawing.FillRounded(g, UiTheme.Brush(fill), fillRect, trackHeight / 2f);
 
+            if (_scale is not null)
+            {
+                DrawMarks(g, _scale, left, right, centerY, trackHeight, fill, track);
+            }
+
             var thumbRect = new RectangleF(thumbX - radius, centerY - radius, thumb, thumb);
             g.FillEllipse(UiTheme.Brush(Enabled ? p.Thumb : ThemePalette.Blend(p.Thumb, surface, 0.6f)), thumbRect);
             g.DrawEllipse(UiTheme.Pen(p.ThumbBorder, 1f), thumbRect);
 
             var focusRect = RectangleF.Inflate(thumbRect, PxF(2.5f), PxF(2.5f));
             DrawFocus(g, focusRect, (ThumbSize / 2f) + 2.5f);
+        }
+
+        private void DrawMarks(Graphics g, ISliderScale scale, float left, float right, float centerY, float size, Color fill, Color track)
+        {
+            Color text = Palette.SubtleText;
+            Color surface = Surface;
+            foreach (int mark in scale.Marks)
+            {
+                // Light dots on the filled part, darker dots on the rest.
+                Color color = mark < _value ? ThemePalette.Blend(surface, fill, 0.8f) : ThemePalette.Blend(text, track, 0.7f);
+                float x = left + ((right - left) * (float)scale.ToPosition(mark));
+                g.FillEllipse(UiTheme.Brush(color), x - (size / 2f), centerY - (size / 2f), size, size);
+            }
+        }
+
+        private float PositionOf(int value)
+        {
+            return _scale is null ? (float)value / _maximum : (float)_scale.ToPosition(value);
+        }
+
+        private string FormatValue(int value)
+        {
+            return _scale is null ? value.ToString(CultureInfo.CurrentCulture) : _scale.Format(value);
         }
 
         private void GetTrack(out float left, out float right, out float centerY)
@@ -290,13 +408,13 @@ namespace EdgeStripControl.UI.Controls
 
         private int ValueColumnWidth()
         {
-            return _valueColumn > 0 ? _valueColumn : Px(ValueWidth);
+            return Math.Max(_sharedValueColumn, _valueColumn > 0 ? _valueColumn : Px(ValueWidth));
         }
 
         private int MeasureValueColumn()
         {
             // Wide enough for the largest value in the current font.
-            return Math.Max(Px(ValueWidth), MeasurePaddedLine(_maximum.ToString(CultureInfo.CurrentCulture), Font));
+            return Math.Max(Px(ValueWidth), MeasurePaddedLine(FormatValue(_maximum), Font));
         }
 
         private int ValueAt(int x)
@@ -308,14 +426,17 @@ namespace EdgeStripControl.UI.Controls
             }
 
             float fraction = (x - left) / (right - left);
-            return (int)Math.Round(Math.Max(0f, Math.Min(1f, fraction)) * _maximum);
+            fraction = Math.Max(0f, Math.Min(1f, fraction));
+            return _scale is null ? (int)Math.Round(fraction * _maximum) : _scale.FromPosition(fraction);
         }
 
         private void SetByUser(int value)
         {
             int before = _value;
             Value = value;
-            if (_value != before)
+
+            // Choosing the closest value also counts when the slider had no value of its own.
+            if (_value != before || !_hasValue)
             {
                 UserValueChanged?.Invoke(this, EventArgs.Empty);
             }
@@ -346,7 +467,7 @@ namespace EdgeStripControl.UI.Controls
 
             public override string Value
             {
-                get => _owner.Value.ToString(CultureInfo.CurrentCulture);
+                get => _owner.Description.Length > 0 ? _owner.Description : _owner.FormatValue(_owner.Value);
                 set
                 {
                 }

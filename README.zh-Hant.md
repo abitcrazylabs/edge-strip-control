@@ -34,7 +34,9 @@
 ## 功能
 
 - **螢幕開／關**：可從系統列選單或主視窗操作。
+- **視窗保持可見**：XENEON EDGE 關閉時，本程式的視窗會自動移到其他螢幕，不會留在已關閉的螢幕上。
 - **亮度、對比、背光與 RGB 色彩**滑桿。
+- **色溫**滑桿：2700K–10000K，附常用色溫刻度，並自動調整紅、綠、藍；色溫為約略值。
 - **範本**：8 個內建範本、最多 20 個自訂範本，以及「我的初始值」（螢幕連線時讀到的數值）。
 - **觸控手勢關閉螢幕**（可關閉）：預設在 XENEON EDGE 上五指向下滑；可選 3–5 指與方向。只使用 XENEON EDGE 本身的觸控螢幕，也只關閉被觸控的那一台。
 - **觸控對應檢查**：XENEON EDGE 的觸控被對應到其他螢幕時會提示，並可一鍵開啟 Windows 的觸控對應工具。
@@ -44,8 +46,6 @@
 - **支援睡眠與休眠**：電腦喚醒後重新連線並讀取目前數值，不會自行更改螢幕設定。
 - **淺色、深色或依系統**；文字大小小／中／大；依各螢幕的 DPI 顯示。
 - **5 種語言**：English、繁體中文、简体中文、日本語、한국어。歡迎透過 Issue 回報翻譯修正。
-
-<!-- Screenshots will be added before the first release. -->
 
 ## 下載與執行
 
@@ -59,7 +59,7 @@
    - `EdgeStripControl.exe.config`（讓高 DPI 螢幕上的文字清晰；缺少時程式會自動補回）
 4. 執行 `EdgeStripControl.exe`，程式會出現在系統列。左鍵按圖示開啟主視窗，右鍵開啟選單。
 
-**Windows SmartScreen**：RC（候選版）尚未進行程式碼簽章，Windows 可能顯示「Windows 已保護您的電腦」。請按「其他資訊」，再按「仍要執行」。預計從 1.0.0 版開始簽章。
+**Windows SmartScreen**：新發布的檔案在累積足夠的使用量之前，Windows 可能顯示「Windows 已保護您的電腦」。請按「其他資訊」，再按「仍要執行」。
 
 **更新**：在系統列選單或「關於」按「檢查更新」，只會用瀏覽器開啟 Releases 頁面。下載新的 zip，取代兩個檔案即可。
 
@@ -101,10 +101,6 @@ Get-FileHash .\EdgeStripControl-<版本>.zip -Algorithm SHA256
 ```powershell
 gh attestation verify .\EdgeStripControl-<版本>.zip --repo abitcrazylabs/edge-strip-control
 ```
-
-## Code signing policy
-
-程式碼簽章政策（英文）請見 [README.md](README.md#code-signing-policy)。
 
 ## iCUE
 

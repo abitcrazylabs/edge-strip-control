@@ -32,7 +32,8 @@ namespace EdgeStripControl.Core.Protocol
     /// <summary>
     /// Compares the protocol encoders, parsers, allow-lists, and deny-lists (HID and DDC/CI), the monitor pairing
     /// rules, the swipe gesture rules (including screen rotation and the Windows gesture conflict), the touch mapping
-    /// rules, the "Start with Windows" rules, and the wake-up rules with built-in known examples.
+    /// rules, the "Start with Windows" rules, the wake-up rules, the color temperature conversion, and the rule for
+    /// windows on a turned-off screen with built-in known examples.
     /// </summary>
     internal static class ProtocolSelfCheck
     {
@@ -177,6 +178,21 @@ namespace EdgeStripControl.Core.Protocol
                 Check("resume-dimmed-ignored", () => Decisions(SystemPowerEvent.DisplayDimmed, SystemPowerEvent.DisplayOn) == "NN"),
                 Check("resume-hibernation-reconnects", () => ConnectsAgain(SystemPowerEvent.DisplayOff, SystemPowerEvent.Suspending, SystemPowerEvent.ResumedByUser, SystemPowerEvent.ResumedAutomatic, SystemPowerEvent.DisplayOn)),
                 Check("resume-display-only-reads", () => !ConnectsAgain(SystemPowerEvent.DisplayOff, SystemPowerEvent.DisplayOn)),
+
+                // Color temperature: conversion to gains and back.
+                Check("temperature-reference", () => ColorTemperature.Apply(Gains(1, 2, 3), 6500).Equals(Gains(151, 127, 139))),
+                Check("temperature-factory", () => EstimatesNear(Gains(151, 127, 139), 6500, 0) && EstimatesNear(Gains(150, 127, 140), 6500, 200)),
+                Check("temperature-marks", TemperatureMarksRoundTrip),
+                Check("temperature-warm-to-cool", TemperatureOrder),
+                Check("temperature-limits", () => ColorTemperature.Apply(Gains(1, 2, 3), 0).Equals(ColorTemperature.Apply(Gains(1, 2, 3), 2700)) && ColorTemperature.Apply(Gains(1, 2, 3), 99999).Equals(ColorTemperature.Apply(Gains(1, 2, 3), 10000))),
+                Check("temperature-keeps-levels", () => ColorTemperature.Apply(new DisplaySettings(10, 20, 30, 1, 2, 3), 6500).Equals(new DisplaySettings(10, 20, 30, 151, 127, 139))),
+                Check("temperature-custom", () => !ColorTemperature.TryEstimate(Gains(151, 30, 139), out _) && !ColorTemperature.TryEstimate(Gains(0, 255, 0), out _)),
+
+                // Windows on a screen that is turned off.
+                Check("off-screen-stay-visible", () => OffScreenRule.MoveTo("D1", "D2", "D1", new[] { "D1", "D2" }) is null && OffScreenRule.MoveTo("D1", null, "D1", new[] { "D1", "D2" }) is null),
+                Check("off-screen-move-to-primary", () => OffScreenRule.MoveTo("D2", "d2", "D1", new[] { "D1", "D2", "D3" }) == "D1"),
+                Check("off-screen-primary-is-off", () => OffScreenRule.MoveTo("D2", "D2", "D2", new[] { "D2", "D3" }) == "D3"),
+                Check("off-screen-only-screen", () => OffScreenRule.MoveTo("D2", "D2", "D2", new[] { "D2" }) is null),
             };
 
             int passed = 0;
@@ -236,6 +252,50 @@ namespace EdgeStripControl.Core.Protocol
             }
 
             return trigger.Executed();
+        }
+
+        private static DisplaySettings Gains(byte red, byte green, byte blue)
+        {
+            return new DisplaySettings(50, 50, 50, red, green, blue);
+        }
+
+        private static bool EstimatesNear(DisplaySettings settings, int expected, int tolerance)
+        {
+            return ColorTemperature.TryEstimate(settings, out int kelvin) && Math.Abs(kelvin - expected) <= tolerance;
+        }
+
+        private static bool TemperatureMarksRoundTrip()
+        {
+            foreach (int mark in ColorTemperature.Marks)
+            {
+                if (!EstimatesNear(ColorTemperature.Apply(Gains(1, 2, 3), mark), mark, 0)
+                    || ColorTemperature.FromPosition(ColorTemperature.ToPosition(mark)) != mark)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// Checks that a higher temperature never has more red or less blue, and that no gain exceeds the factory gain.
+        /// </summary>
+        private static bool TemperatureOrder()
+        {
+            DisplaySettings previous = ColorTemperature.Apply(Gains(1, 2, 3), ColorTemperature.Minimum);
+            for (int kelvin = ColorTemperature.Minimum; kelvin <= ColorTemperature.Maximum; kelvin += ColorTemperature.Step)
+            {
+                DisplaySettings next = ColorTemperature.Apply(Gains(1, 2, 3), kelvin);
+                if (next.Red > previous.Red || next.Blue < previous.Blue || next.Red > 151 || next.Green > 127 || next.Blue > 139)
+                {
+                    return false;
+                }
+
+                previous = next;
+            }
+
+            return true;
         }
 
         private static KeyValuePair<string, Func<bool>> Check(string name, Func<bool> test)

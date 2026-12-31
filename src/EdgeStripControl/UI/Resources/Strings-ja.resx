@@ -116,6 +116,30 @@
   <data name="Backlight" xml:space="preserve">
     <value>バックライト</value>
   </data>
+  <data name="ColorTemperature" xml:space="preserve">
+    <value>色温度</value>
+  </data>
+  <data name="TemperatureAbout" xml:space="preserve">
+    <value>約 {0}K</value>
+  </data>
+  <data name="TemperatureCustom" xml:space="preserve">
+    <value>カスタムカラー</value>
+  </data>
+  <data name="TemperatureWarm" xml:space="preserve">
+    <value>電球色</value>
+  </data>
+  <data name="TemperatureNeutral" xml:space="preserve">
+    <value>白色</value>
+  </data>
+  <data name="TemperaturePrint" xml:space="preserve">
+    <value>印刷標準（D50）</value>
+  </data>
+  <data name="TemperatureScreen" xml:space="preserve">
+    <value>画面標準（D65）</value>
+  </data>
+  <data name="TemperatureCool" xml:space="preserve">
+    <value>青白色</value>
+  </data>
   <data name="Color" xml:space="preserve">
     <value>色</value>
   </data>

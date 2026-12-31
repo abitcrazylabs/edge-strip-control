@@ -22,7 +22,7 @@ You are free to fork the project under the [MIT License](LICENSE).
 ## Building and testing
 
 - Build: `dotnet build EdgeStripControl.sln --configuration Release` (requires the .NET SDK in `global.json` on Windows). The build treats warnings as errors and runs the banned-API and security analyzers.
-- Tests: the built-in self-check covers the protocol encoding, the allow and deny lists, touch gestures, and the startup and resume rules, without using hardware. CI runs it on every pull request with `EdgeStripControl.exe --self-check` (exit code 0 means all checks passed); it can also be run from the diagnostics mode in **About**. Each release is also tested by hand on real hardware.
+- Tests: the built-in self-check covers the protocol encoding, the allow and deny lists, touch gestures, the startup and resume rules, the color temperature conversion, and the window placement rule, without using hardware. CI runs it on every pull request with `EdgeStripControl.exe --self-check` (exit code 0 means all checks passed); it can also be run from the diagnostics mode in **About**. Each release is also tested by hand on real hardware.
 - New or changed protocol, gesture, startup, or resume logic must add matching self-check cases.
 
 ## License

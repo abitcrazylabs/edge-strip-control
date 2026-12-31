@@ -578,11 +578,19 @@ namespace EdgeStripControl.UI
         private void OnPowerChanged(object? sender, EventArgs e)
         {
             UpdateTrayIcon();
+            UpdateOffScreenGuard();
+        }
+
+        private void UpdateOffScreenGuard()
+        {
+            DevicePower? power = _power.Current;
+            OffScreenGuard.TurnedOffMonitor = power is not null && power.State == PowerState.Off ? power.MonitorName : null;
         }
 
         private void OnDevicesChanged(object? sender, EventArgs e)
         {
             UpdateTrayIcon();
+            UpdateOffScreenGuard();
 
             // Warn once each time access fails while iCUE is running; never while everything works.
             if (_devices.IcueSuspected && !_icueNoticeShown)

@@ -122,6 +122,9 @@ namespace EdgeStripControl.UI.Theme
         /// <summary>Gets the blue slider fill (same in both appearances).</summary>
         public Color BlueFill { get; } = Hex(0x90A8C9);
 
+        /// <summary>Gets the color temperature slider fill (same in both appearances).</summary>
+        public Color TemperatureFill { get; } = Hex(0xCF8148);
+
         /// <summary>Gets the status dot color for "on".</summary>
         public Color DotOn { get; } = Hex(0x7FB383);
 

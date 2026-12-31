@@ -21,6 +21,8 @@ namespace EdgeStripControl.UI.Dialogs
         private bool _inLayout;
         private Rectangle? _centerOn;
         private Rectangle? _moveTo;
+        private bool _placed;
+        private bool _moving;
 
         /// <summary>Initializes a new instance of the <see cref="ThemedDialog"/> class.</summary>
         /// <param name="title">The window title.</param>
@@ -50,6 +52,7 @@ namespace EdgeStripControl.UI.Dialogs
 
             // Repaint when the light/dark appearance changes while the dialog is open (for example About).
             UiTheme.Changed += OnThemeChanged;
+            OffScreenGuard.Changed += OnTurnedOffMonitorChanged;
         }
 
         /// <inheritdoc />
@@ -179,6 +182,8 @@ namespace EdgeStripControl.UI.Dialogs
             base.OnShown(e);
             if (_moveTo is not Rectangle area)
             {
+                _placed = true;
+                LeaveOffScreen();
                 return;
             }
 
@@ -197,7 +202,67 @@ namespace EdgeStripControl.UI.Dialogs
                 UpdateLayout();
                 Location = CenteredIn(area, Size, workingArea);
                 Opacity = 1;
+                _placed = true;
+                LeaveOffScreen();
             }));
+        }
+
+        /// <inheritdoc />
+        protected override void OnResizeBegin(EventArgs e)
+        {
+            base.OnResizeBegin(e);
+            _moving = true;
+        }
+
+        /// <inheritdoc />
+        protected override void OnResizeEnd(EventArgs e)
+        {
+            base.OnResizeEnd(e);
+            _moving = false;
+            LeaveOffScreen();
+        }
+
+        /// <inheritdoc />
+        protected override void OnLocationChanged(EventArgs e)
+        {
+            base.OnLocationChanged(e);
+
+            // Moved without dragging, for example with Win+Shift+arrow; wait until Windows has finished the move.
+            if (!_moving && _placed && OffScreenGuard.FindTarget(this) is not null)
+            {
+                BeginInvoke(new Action(LeaveOffScreen));
+            }
+        }
+
+        private void OnTurnedOffMonitorChanged(object? sender, EventArgs e)
+        {
+            LeaveOffScreen();
+        }
+
+        /// <summary>
+        /// Moves the dialog to a visible screen if its top edge is on a XENEON EDGE that is turned off.
+        /// </summary>
+        private void LeaveOffScreen()
+        {
+            if (!_placed || _moving || IsDisposed)
+            {
+                return;
+            }
+
+            Rectangle? target = OffScreenGuard.FindTarget(this)?.WorkingArea;
+            if (target is Rectangle area)
+            {
+                Location = CenteredIn(area, Size, area);
+
+                // Another DPI resizes the dialog afterwards; center it again with its final size.
+                BeginInvoke(new Action(() =>
+                {
+                    if (!IsDisposed)
+                    {
+                        Location = CenteredIn(area, Size, area);
+                    }
+                }));
+            }
         }
 
         /// <summary>
@@ -256,6 +321,7 @@ namespace EdgeStripControl.UI.Dialogs
             if (disposing)
             {
                 UiTheme.Changed -= OnThemeChanged;
+                OffScreenGuard.Changed -= OnTurnedOffMonitorChanged;
                 _font.Dispose();
                 foreach (Font retired in _retiredFonts)
                 {
